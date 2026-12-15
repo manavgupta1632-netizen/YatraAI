@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Yatra AI</string>
+    <string name="nav_home">Explore</string>
+    <string name="nav_assistant">Assistant</string>
+    <string name="nav_trips">My Trips</string>
+    <string name="nav_profile">Profile</string>
+    <string name="home_headline">Where to next?</string>
+    <string name="home_description">Tell Yatri your budget, dates and interests to start exploring India.</string>
+    <string name="home_plan_trip">Plan a trip</string>
+    <string name="home_saved_title">Travel journal</string>
+    <string name="home_saved_description">Revisit saved plans offline.</string>
+    <string name="home_open_trips">Open My Trips</string>
+    <string name="assistant_title">Your travel assistant</string>
+    <string name="assistant_preview">Assistant preview</string>
+    <string name="assistant_status">Chat will be available once the backend is connected.</string>
+    <string name="assistant_example">Where can I go for three days from Bhubaneswar with ₹5,000?</string>
+    <string name="trips_empty_title">No saved trips yet</string>
+    <string name="trips_empty_description">Saved itineraries will appear here.</string>
+    <string name="trips_load_error">Saved trips could not be loaded.</string>
+    <string name="profile_title">Your preferences</string>
+    <string name="profile_appearance">Appearance</string>
+    <string name="theme_system">Use device setting</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_read_error">Could not read your preferences.</string>
+    <string name="theme_save_error">Could not save your preferences.</string>
+    <string name="reduce_motion">Reduce motion</string>
+    <string name="yatri">Yatri, a red panda reading a trail map</string>
+    <string name="valley">A toy train winds through Himalayan tea gardens</string>
+    <string name="morning">Good morning, traveller</string>
+    <string name="afternoon">Good afternoon, traveller</string>
+    <string name="evening">Good evening, traveller</string>
+</resources>

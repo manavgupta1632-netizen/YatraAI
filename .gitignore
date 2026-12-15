@@ -1,0 +1,41 @@
+# Android Studio and Gradle
+*.iml
+.idea/
+.gradle/
+.kotlin/
+build/
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.hprof
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+keystore.properties
+key.properties
+google-services.json
+firebase-adminsdk*.json
+service-account*.json
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Local model weights and experiments
+*.gguf
+*.safetensors
+*.part
+ai-lab/private/
