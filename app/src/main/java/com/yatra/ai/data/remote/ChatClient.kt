@@ -12,7 +12,8 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.serialization.json.*
 
-data class Request(val question: String, val city: String?, val live: Boolean, val turns: List<Turn>)
+data class Request(val question: String, val city: String?, val live: Boolean, val turns: List<Turn>,
+    val rankStops: Boolean = false)
 
 class ChatFailure(code: String) : Exception(when (code) {
     "live_disabled" -> "Live chat is off. Start the live backend or open a mock chat."

@@ -42,6 +42,7 @@ class YatraViewModel @Inject constructor(
     private val repository: PreferencesRepository,
     private val savedTrips: SavedTripsRepository
 ) : ViewModel() {
+    internal val planner = TripPlanner(viewModelScope, local, database.savedTripDao())
     internal val history = com.yatra.ai.ui.screens.DemoHistory(viewModelScope, client, database.chatDao(), local)
     private val editStatus = MutableStateFlow(EditStatus.Idle)
 

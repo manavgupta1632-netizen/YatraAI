@@ -18,6 +18,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.yatra.ai.core.designsystem.YatriMascot
+import com.yatra.ai.local.*
 
 
 @Composable
@@ -48,7 +49,7 @@ internal fun HistoryPage(history: DemoHistory, resume: () -> Unit) {
 }
 
 @Composable
-internal fun AssistantScreen(history: DemoHistory, showHistory: () -> Unit, open: (Sample) -> Unit) {
+internal fun AssistantScreen(history: DemoHistory, showHistory: () -> Unit, open: (Sample) -> Unit, plan: (String) -> Unit) {
     val chat = history.current
     val list = rememberLazyListState()
     val keyboard = LocalSoftwareKeyboardController.current
@@ -74,6 +75,9 @@ internal fun AssistantScreen(history: DemoHistory, showHistory: () -> Unit, open
                 style = MaterialTheme.typography.titleMedium)
             TextButton(onClick = showHistory) { Text("History") }
         }
+        if (!chat.live) TextButton({
+            plan(draft.ifBlank { chat.turns.lastOrNull()?.question.orEmpty() })
+        }, enabled = !typing) { Text("Plan a trip offline") }
         if (history.storageWarning) Text("Chat storage unavailable", color = MaterialTheme.colorScheme.error)
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list,
             verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(vertical = 12.dp)) {
@@ -108,6 +112,10 @@ internal fun AssistantScreen(history: DemoHistory, showHistory: () -> Unit, open
                             }
                         }
                     } else if (turn.reply.isNotEmpty()) {
+                        if (chat.local) {
+                            turn.reply.substringAfterLast("\n\nOffline guide consulted · ", "")
+                                .split(", ").mapNotNull(::guideFor).forEach { GuideCard(it) }
+                        }
                         turn.plan?.let { SampleRow(it) { open(it) } }
                         TextButton(onClick = { clipboard.setText(AnnotatedString(turn.reply)) }) { Text("Copy reply") }
                     }
@@ -130,6 +138,35 @@ internal fun AssistantScreen(history: DemoHistory, showHistory: () -> Unit, open
                 TextButton(onClick = { chat.job?.cancel() }) { Text("Stop") }
             } else {
                 TextButton(onClick = { send(draft) }, enabled = draft.isNotBlank()) { Text(if (chat.live) "Send · credits" else "Send") }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun GuideCard(guide: DestinationGuide) {
+    var expanded by rememberSaveable(guide.name) { mutableStateOf(false) }
+    val handler = androidx.compose.ui.platform.LocalUriHandler.current
+    var unavailable by remember { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            TextButton({ expanded = !expanded }) {
+                Text(guide.name + if (expanded) " · Hide guide" else " · View offline guide")
+            }
+            if (expanded) {
+                Text(guide.region, style = MaterialTheme.typography.titleMedium)
+                Text(guide.stops.joinToString(" · "))
+                Text(guide.advice)
+                Text("Reviewed $guideReviewed · " + android.net.Uri.parse(guide.source).host,
+                    style = MaterialTheme.typography.bodySmall)
+                TextButton({
+                    try {
+                        handler.openUri(guide.source)
+                    } catch (_: IllegalArgumentException) {
+                        unavailable = true
+                    }
+                }) { Text("Open source online") }
+                if (unavailable) Text(guide.source)
             }
         }
     }

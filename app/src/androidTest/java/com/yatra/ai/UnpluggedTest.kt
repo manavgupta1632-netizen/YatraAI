@@ -14,7 +14,8 @@ class UnpluggedTest {
     @Test fun sustained() = runBlocking {
         Assume.assumeTrue(InstrumentationRegistry.getArguments().getString("unplugged") == "yes")
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
-        val file = File(ctx.noBackupFilesDir, "cp4b-energy.csv")
+        val idle = InstrumentationRegistry.getArguments().getString("idle") == "yes"
+        val file = File(ctx.noBackupFilesDir, if (idle) "cp4c-idle.csv" else "cp4b-energy.csv")
         val model = Lite.Q4_K_M
         val store = ModelStore(ctx)
         val power = ctx.getSystemService(PowerManager::class.java)
@@ -43,6 +44,11 @@ class UnpluggedTest {
             val prompt = promptFor(Request("Give a detailed two-day vegetarian trip plan for Puri with a budget breakdown.", null, false, emptyList()), seed.take(1)).toByteArray()
             record("start")
             while (now()-start < 900000 && safe()) {
+                if (idle) {
+                    delay(1000)
+                    if ((now() - start) / 1000 % 15 == 0L) record("idle")
+                    continue
+                }
                 var first = 0L
                 var last = 0L
                 var pss = 0L

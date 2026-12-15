@@ -1,5 +1,34 @@
 # YatraLM decision record · 15 December 2026
 
+## CP4C · 16 December 2026 · Retain Lite Q4_K_M
+
+On the Android 16 A001 we alternated model order on six identical English, Hindi and Hinglish prompts. Each run loaded the model from disk through the same CPU JNI bridge with greedy decoding, a 2,048-token context, an identical offline guide prompt per pair and a 128-token output cap. This was a connected local run. The benchmark never invokes Ktor or cloud services. A USB interruption lost the instrumentation exit status. All 12 generated rows were recovered from the phone. See [raw results](../ai-lab/evaluations/cp4c-arm64.jsonl). Recompute with `.\ai-lab\compare-lite.ps1`.
+
+| Lite | Bytes | Median first output | Weighted decode | Max sampled PSS at first output | Cap reached |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q4_K_M | 532,517,120 | 5.05 s | 15.50 tokens/s | 740.3 MiB | 1/6 |
+| Q5_K_M | 590,057,728 | 5.77 s | 13.62 tokens/s | 799.1 MiB | 2/6 |
+
+Decode rate divides tokens after first output by elapsed decode seconds. First output includes model load and prefill but excludes the pre-run checksum and database query. Process PSS is a sample. This is a small screening set with variable reply lengths, no repeated trials and uncontrolled OS caching. The prompts are development fixtures and must stay out of held-out evaluation.
+
+Both answered Odisha correctly. Q5 gave clearer Hindi Jaipur directions but its Puri estimates summed to ₹6,000 on a ₹5,000 budget. Q5 also looped on a Hinglish waterfall request and contradicted itself on the Hindi version. Q4 invented a resort and both recommended Amber Fort instead of City Palace for a specific old-city question. Neither model should be trusted with arithmetic or uncited venue details. Keep Q4 for local chat, use validated Kotlin budget calculations in CP5 and keep Q5 selectable. The production stream now interrupts five consecutive identical short phrases, excluding interrupted output from saved history. The raw measurements predate that guard.
+
+The [4B Q4 candidate](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/blob/main/Qwen3.5-4B-Q4_K_M.gguf) alone is 2,740,937,888 bytes. During testing available RAM was about 1.7 GiB. Defer Pro on this device until memory headroom can be demonstrated. The Llama alternative also needs its own template and licensing review. Neither was benchmarked.
+
+### Conversion rehearsal
+
+Verified the [public base](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17) against LFS metadata. Used Python 3.11, CPU torch 2.11.0, transformers 4.57.6, numpy 2.2.6, sentencepiece, protobuf 4.25.8, safetensors and the pinned llama.cpp converter. Quantized using [official Windows CPU tools b12977](https://github.com/ggml-org/llama.cpp/releases/tag/b12977) after validating archive SHA-256. The source is a public untrained-by-us base. No AutoScientist or adapter merge is implied.
+
+```powershell
+$env:HF_HUB_OFFLINE = "1"
+& .gradle/cp4c-env/Scripts/python.exe .gradle/llama/convert_hf_to_gguf.py .gradle/cp4c-base --outtype bf16 --outfile .gradle/cp4c-bf16.gguf
+& .gradle/cp4c-tools/llama-quantize.exe .gradle/cp4c-bf16.gguf .gradle/cp4c-rehearsal.gguf Q4_K_M 4
+```
+
+BF16 output 1,557,660,192 bytes. Q4 output 547,308,064 bytes, SHA-256 a5e9f6f2c60006efe3422eacaf67316ab95045b25f9035648d6b0e4ec1bbcd28. This distinct file is for isolated instrumentation only. Do not replace the pinned catalogue digest. All downloaded weights and tools remain outside version control.
+
+The initial export included a speculative prediction block. For Android repeat the conversion with `--no-mtp` and a separate target filename. The resulting BF16 was 1,516,742,240 bytes. Q4_K_M was 534,701,664 bytes with SHA-256 46297de68d2a302f8c77d59663a56fae513ca91c28c7f47fc3b14ae4f3873de7. Transformers 4.57.6 did not recognize qwen3_5, so the llama.cpp converter read config.json directly. It warned about the default RoPE type and wrote no scaling. The initial export also differed from packaged Q4 in chat template and padding metadata. A short Android smoke test cannot establish numerical or long-context parity.
+
 YatraLM is the on-device assistant. Lite currently means an unmodified pretrained text model with a travel prompt and local notes. No specialized weights have been trained. No training, dataset transformation, publishing or cloud generation is authorized by installation. Keep the journal usable without a model.
 
 ## Evidence and selection

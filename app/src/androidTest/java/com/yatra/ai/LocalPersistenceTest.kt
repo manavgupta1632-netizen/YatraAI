@@ -19,11 +19,16 @@ class LocalPersistenceTest {
             try {
                 db.savedTripDao().add(SavedTripEntity("trip", "Coast", "Puri"))
                 db.savedTripDao().setCompleted("trip", true)
+                val plan = com.yatra.ai.ui.starter("Puri", 5000, 2)
+                db.savedTripDao().savePlan(SavedTripEntity("trip", "Coast", "Puri", itinerary = plan.encode()))
+                db.savedTripDao().savePlan(SavedTripEntity("trip", "Coast", "Puri", itinerary = plan.copy(budget = 6000).encode()))
                 db.chatDao().append(ChatRow(conversation = conversation, question = "Puri?", answer = "Odisha", city = null, live = false))
             } finally { db.close() }
             val reopened = open()
             try {
-                check(reopened.savedTripDao().observeAll().first().single() == SavedTripEntity("trip", "Coast", "Puri", true))
+                val trip = reopened.savedTripDao().observeAll().first().single()
+                check(trip.completed && trip.title == "Coast")
+                check(com.yatra.ai.ui.RoutePlan.decode(checkNotNull(trip.itinerary)).budget == 6000)
                 val row = reopened.chatDao().load().single()
                 check(!row.live && row.conversation == conversation && row.answer == "Odisha")
             } finally { reopened.close() }

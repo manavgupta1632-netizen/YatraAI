@@ -134,6 +134,10 @@ internal class DemoHistory(
                 } else checkNotNull(client).stream(request, append)
                 chat.turns[index] = chat.turns[index].copy(plan = samples.find { it.city == city })
                 persist(chat, chat.turns[index])
+            } catch (failure: com.yatra.ai.local.RepeatedOutput) {
+                chat.error = failure.message
+            } catch (failure: com.yatra.ai.local.LocalMemoryPressure) {
+                chat.error = failure.message
             } catch (failure: ChatFailure) {
                 chat.error = failure.message
             } catch (cancelled: CancellationException) {

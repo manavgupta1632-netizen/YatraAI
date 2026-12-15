@@ -38,7 +38,7 @@ class MainActivity : ComponentActivity() {
             }
             YatraAITheme(darkTheme = darkTheme) {
                 YatraApp(
-                    preferences, trips, viewModel.history,
+                    preferences, trips, viewModel.history, viewModel.planner,
                     viewModel::addJourney, viewModel::setCompleted, viewModel::setTheme, viewModel::setReducedMotion,
                     viewModel::finishWelcome, viewModel::setInterest, viewModel::toggleSample
                 )

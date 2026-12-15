@@ -13,6 +13,6 @@ class SavedTripsRepository @Inject constructor(private val dao: SavedTripDao) {
     suspend fun setCompleted(id: String, done: Boolean) = dao.setCompleted(id, done)
 
     val trips = dao.observeAll().map { rows ->
-        rows.map { SavedTrip(it.id, it.title, it.destination, it.completed) }
+        rows.map { SavedTrip(it.id, it.title, it.destination, it.completed, it.itinerary) }
     }
 }

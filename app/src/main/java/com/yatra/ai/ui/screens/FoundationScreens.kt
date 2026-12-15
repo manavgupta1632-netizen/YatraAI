@@ -1,5 +1,8 @@
 package com.yatra.ai.ui.screens
 
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
@@ -96,7 +99,8 @@ internal fun TripsScreen(
     open: (Sample) -> Unit,
     add: (String, String, String) -> Unit,
     complete: (String, Boolean) -> Unit,
-    saving: Boolean
+    saving: Boolean,
+    plan: (com.yatra.ai.domain.model.SavedTrip?) -> Unit
 ) {
     var view by rememberSaveable { mutableStateOf("List") }
     val saved = samples.filter { it.city in journal.bookmarks }
@@ -106,6 +110,7 @@ internal fun TripsScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item { ScreenTitle(R.string.nav_trips) }
+        item { Button({ plan(null) }) { Text("Plan a trip offline") } }
         if (state is TripsUiState.Ready) {
             item { AddJourney(!saving, add) }
             for (done in listOf(false, true)) {
@@ -116,6 +121,7 @@ internal fun TripsScreen(
                         Column(Modifier.padding(14.dp)) {
                             Text(trip.title, style = MaterialTheme.typography.titleMedium)
                             Text(trip.destination)
+                            if (trip.itinerary != null) OutlinedButton({ plan(trip) }) { Text("Edit itinerary") }
                             TextButton(enabled = !saving, onClick = { complete(trip.id, !done) }) {
                                 Text(if (done) "Undo completion" else "Mark completed")
                             }

@@ -8,6 +8,20 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class OfflineTest {
+    @Test fun catchesRunawayHinglishWithoutBlockingOrdinaryLists() {
+        assertTrue(repeatingTail("Sohra " + "se pehle ".repeat(5)))
+        assertTrue(repeatingTail("जयपुर " + "के पास ".repeat(5)))
+        assertFalse(repeatingTail("Puri Beach, Puri station, Puri temple"))
+        assertFalse(repeatingTail("Day 1 breakfast Day 2 breakfast Day 3 breakfast"))
+    }
+    @Test fun lowMemoryBlocksLoadAndCanRecover() {
+        val floor = 150_000_000L
+        val enough = floor + Lite.Q4_K_M.size + 192L * 1024 * 1024
+        assertFalse(canLoadModel(enough, floor, true, Lite.Q4_K_M.size))
+        assertFalse(canLoadModel(enough - 1, floor, false, Lite.Q4_K_M.size))
+        assertFalse(canLoadModel(enough, floor, false, Lite.Q5_K_M.size))
+        assertTrue(canLoadModel(enough, floor, false, Lite.Q4_K_M.size))
+    }
     @Test fun localErrorsAndRetriesNeverUseTheNetwork() = runBlocking {
         var calls = 0
         val fake = object : LocalEngine {
@@ -30,7 +44,9 @@ class OfflineTest {
 
     @Test fun retrievalOnlyUsesKnownPlaceNames() {
         assertEquals("\"puri\"", searchTerms("Puri OR * NEAR / 42"))
-        assertEquals("\"मेघालय\"", searchTerms("मेघालय में"))
+        assertEquals("\"meghalaya\"", searchTerms("मेघालय में"))
+        assertEquals("\"varanasi\"", searchTerms("काशी Banaras"))
+        assertEquals("Mysuru", guideFor("Mysore")?.name)
         assertEquals("", searchTerms("unknown"))
     }
 

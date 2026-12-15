@@ -1,5 +1,26 @@
 # Windows setup
 
+## CP6 · Guide checks
+
+In My Trips → Plan a trip offline enter Kashi or काशी. Expand Varanasi · View offline guide. Confirm the district source and review date are visible. Try “Mysore mein kya dekhu?” in local chat, expand the Mysuru guide below the answer and reopen the chat from History. Source websites require connectivity. No account or additional guide download is needed.
+
+## CP5 · Offline itinerary
+
+Open My Trips → Plan a trip offline, or type a request in Assistant and tap Plan a trip offline. Confirm destination, days and budget before creating. Try Puri for 2 days under ₹5,000. Tap entries to edit costs, add return fares and check the remaining amount. Enter “Make it 3 days under ₹6,000” in the revision box. Save, close and reopen from My Trips → Edit itinerary. Use the same action to save changes. Starter allowances are ₹600 per day for meals and local transport plus ₹1,000 per night. Replace these illustrative values with your estimates. Zero-cost stops can still require entry fees.
+
+## CP4C · Paired Lite models
+
+Install Q4 and Q5 from Assistant → History. Select Q4 again to keep it active. The test reads both without changing the selection. Use an authorized USB ARM64 phone with the debug and Android test APKs built from this checkout. The test uses fixed local prompts and saves their outputs in private storage. Allow a few minutes, leave USB connected and avoid running other workloads.
+
+```powershell
+$adb = "$env:USERPROFILE\AppData\Local\Android\Sdk\platform-tools\adb.exe"
+& $adb -d shell am instrument -w -e compareLite yes -e class com.yatra.ai.LiteComparison com.yatra.ai.test/androidx.test.runner.AndroidJUnitRunner
+& $adb -d exec-out run-as com.yatra.ai cat no_backup/cp4c.jsonl | Set-Content -Encoding utf8 .gradle/comparison.jsonl
+.\ai-lab\compare-lite.ps1 -File .gradle/comparison.jsonl
+```
+
+For the idle control use the supervised procedure below with `-e idle yes` in addition to `-e unplugged yes`. Read `no_backup/cp4c-idle.csv` instead. The same wake lock is held and the app samples the device without running inference. Compare measurements with similar starting charge, thermal state and connectivity.
+
 ## CP4B · Physical Android testing
 
 1. Use one ARM64 Android phone with Android 8+ and about 2 GB of free storage. Open Settings → About phone → Build number. Some manufacturers put this under Software information. Tap seven times, enter your PIN on the phone if prompted, then enable USB debugging in Developer options. Leave OEM unlocking off.

@@ -50,6 +50,7 @@ internal fun YatraApp(
     preferences: PreferencesUiState,
     trips: TripsUiState,
     history: DemoHistory,
+    planner: TripPlanner,
     addJourney: (String, String, String) -> Unit,
     setCompleted: (String, Boolean) -> Unit,
     onThemeSelected: (ThemePreference) -> Unit,
@@ -96,6 +97,7 @@ internal fun YatraApp(
     val detail = route != null && Destination.entries.none { it.route == route }
     val openPlan: (Sample) -> Unit = { navController.navigate("plan/" + it.city) }
     val snackbar = remember { SnackbarHostState() }
+    if (planner.visible) com.yatra.ai.ui.screens.PlanEditor(planner)
     LaunchedEffect(preferences.saveFailed) {
         if (preferences.saveFailed) snackbar.showSnackbar("Could not save. Please try again.")
     }
@@ -156,12 +158,14 @@ internal fun YatraApp(
                 )
             }
             composable(Destination.Assistant.route) {
-                AssistantScreen(history, { navController.navigate("history") }, openPlan)
+                AssistantScreen(history, { navController.navigate("history") }, openPlan) { planner.open(question = it) }
             }
             composable("history") {
                 HistoryPage(history) { navController.popBackStack() }
             }
-            composable(Destination.Trips.route) { TripsScreen(trips, journal, openPlan, addJourney, setCompleted, preferences.saving) }
+            composable(Destination.Trips.route) {
+                TripsScreen(trips, journal, openPlan, addJourney, setCompleted, preferences.saving) { planner.open(it) }
+            }
             composable(Destination.Profile.route) {
                 ProfileScreen(trips, preferences, onThemeSelected, onMotionSelected, select) {
                     navController.navigate("welcome")

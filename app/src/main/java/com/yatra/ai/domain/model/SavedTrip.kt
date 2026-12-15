@@ -1,6 +1,7 @@
 package com.yatra.ai.domain.model
 
-data class SavedTrip(val id: String, val title: String, val destination: String, val completed: Boolean = false)
+data class SavedTrip(val id: String, val title: String, val destination: String, val completed: Boolean = false,
+    val itinerary: String? = null)
 
 enum class Growth(val label: String, val hint: String) {
     Seed("Seed", "Save your first personal journey"),

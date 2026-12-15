@@ -1,5 +1,21 @@
 # Architecture
 
+## CP6 shared offline guide
+
+Guide.kt supplies ten destination records with aliases, region, ordered stop names, planning advice and a tourism URL. Kotlin maps recognized English and Devanagari words to canonical names before building a quoted SQLite FTS4 query. Search only matches the place column and uses up to three destinations. The first lookup transaction replaces the five-row guide cache. Future content updates with the same row count must also invalidate that cache. The user journal lives in a separate database.
+
+The planner and local chat use the same records. Expandable cards show the current guide, review date and source domain without network access. A deliberate tap opens the website. References apply to guide information. Generated answers, route order and estimated costs require independent review.
+
+## CP5 offline itineraries
+
+Assistant and My Trips open PlanEditor with a ViewModel-owned TripPlanner. An explicit Create action sends a bounded ranking request to LocalEngine when the selected guide has enough distinct places. Kotlin validates that each option occurs once and groups the ordered stops by day. The parser also accepts daily arrays of known, unique names. Kotlin owns the day count, budget, estimates and balance. Missing models, low memory, insufficient coverage and rejected responses yield labeled editable drafts. Drafts live in memory until saved.
+
+Room schema 4 adds nullable itinerary JSON to saved_trips via automatic migration. Existing rows keep null. Save uses an insert-if-absent and targeted update in one transaction, preserving the journey ID and completion state. Validation limits a trip to seven days, eight entries per day and whole-rupee amounts up to 9,999,999 per entry. The maximum sum fits a signed Int.
+
+## CP4C runtime limits
+
+Lite Q4 remains the recommended model. Under the generation mutex, check Android low-memory status and estimated headroom before model verification and load. The conservative estimate reserves the OS low-memory threshold plus the GGUF length and 192 MiB of working space. This is a heuristic and cannot guarantee allocation success. An explicit message allows retry after freeing memory. Five repetitions of a short phrase stop the current local generation. Neither path sends the prompt to Ktor or stores an incomplete turn. See [comparison and conversion](YATRALM.md).
+
 ## Offline-first routing · supersedes CP3 and CP4 defaults
 
 Compose → DemoHistory → LocalEngine → Room GuideDatabase (SQLite FTS4) → bounded Qwen text prompt → NativeBridge → llama.cpp CPU → incremental UTF-8 replies. Completed turns stay in YatraDatabase. A local- UUID prefix preserves routing across restarts without changing existing rows. A selected Lite file makes new launches local. Without a model, scripted samples work on-device. Ktor mock and credit-bearing live mode require explicit debug selection. Local errors, missing files, cancellation and retries never choose a remote provider.

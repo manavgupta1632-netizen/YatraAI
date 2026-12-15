@@ -1,6 +1,7 @@
 package com.yatra.ai.local
 
 import android.content.Context
+import android.app.ActivityManager
 import androidx.annotation.Keep
 import androidx.room.Room
 import com.yatra.ai.data.remote.Request
@@ -15,6 +16,23 @@ interface LocalEngine {
     suspend fun answer(request: Request, append: (String) -> Unit)
 }
 
+class LocalMemoryPressure : Exception("Memory is low. Close other apps and retry, or use an offline sample.")
+class RepeatedOutput : Exception("Yatri started repeating a phrase. Try a shorter question or choose another model in History.")
+
+internal fun repeatingTail(text: String): Boolean {
+    val words = text.takeLast(384).trimEnd().split(Regex("\\s+"))
+    // Five identical short phrases at the end of a streamed reply.
+    return (1..6).any { width ->
+        val end = words.size
+        end >= 5 * width && (1..4 * width).all { i ->
+            words[end - i].equals(words[end - i - width], ignoreCase = true)
+        }
+    }
+}
+
+internal fun canLoadModel(available: Long, threshold: Long, low: Boolean, size: Long): Boolean =
+    !low && available - threshold >= size + 192L * 1024 * 1024
+
 @Keep
 class NativeBridge(private val sink: (ByteArray) -> Boolean) {
     fun piece(bytes: ByteArray) = sink(bytes)
@@ -28,6 +46,10 @@ class NativeBridge(private val sink: (ByteArray) -> Boolean) {
 
 internal fun promptFor(request: Request, notes: List<GuideNote>): String {
     fun safe(value: String) = value.replace("<|", "< |")
+    if (request.rankStops) {
+        return "<|im_start|>system\nOrder the given options. Output only comma-separated option letters.<|im_end|>\n" +
+            "<|im_start|>user\n${safe(request.question)}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    }
     return buildString {
         append("<|im_start|>system\nYou are Yatri, an India travel guide. Reply briefly in the user's language. Label estimates. Never invent current prices or schedules. Offline notes:\n")
         if (notes.isNotEmpty()) {
@@ -52,6 +74,7 @@ internal fun promptFor(request: Request, notes: List<GuideNote>): String {
 
 @Singleton
 class LlamaEngine @Inject constructor(@ApplicationContext context: Context) : LocalEngine {
+    private val manager = context.getSystemService(ActivityManager::class.java)
     private val store = ModelStore(context)
     private val guide by lazy { Room.databaseBuilder(context, GuideDatabase::class.java, "guide.db").build() }
     override val installed get() = store.selected?.let(store::ready) == true
@@ -67,11 +90,21 @@ class LlamaEngine @Inject constructor(@ApplicationContext context: Context) : Lo
         val count = withContext(Dispatchers.Default) {
             ModelStore.lock.withLock {
                 val m = checkNotNull(store.selected)
+                val memory = ActivityManager.MemoryInfo()
+                manager.getMemoryInfo(memory)
+                if (!canLoadModel(memory.availMem, memory.threshold, memory.lowMemory, m.size)) {
+                    throw LocalMemoryPressure()
+                }
                 check(NativeBridge.available && store.verify(store.file(m), m))
+                var repeating = false
                 val bridge = NativeBridge { chunk ->
                     if (chunk.isNotEmpty() && job.isActive) {
                         output.write(chunk)
                         val text = output.toString("UTF-8").trimEnd('\uFFFD')
+                        if (repeatingTail(text)) {
+                            repeating = true
+                            return@NativeBridge false
+                        }
                         if (text.length > sent) {
                             val delta = text.substring(sent)
                             sent = text.length
@@ -80,12 +113,17 @@ class LlamaEngine @Inject constructor(@ApplicationContext context: Context) : Lo
                     }
                     job.isActive
                 }
-                val result = bridge.generate(store.file(m).path, promptFor(request, notes).toByteArray(), 384)
-                if (result == -2) bridge.generate(store.file(m).path,
-                    promptFor(request.copy(turns = emptyList()), notes).toByteArray(), 384) else result
+                val limit = if (request.rankStops) 16 else 384
+                val result = bridge.generate(store.file(m).path, promptFor(request, notes).toByteArray(), limit)
+                val generated = if (result == -2) bridge.generate(store.file(m).path,
+                    promptFor(request.copy(turns = emptyList()), notes).toByteArray(), limit) else result
+                if (repeating) throw RepeatedOutput()
+                generated
             }
         }
         check(count > 0 && sent > 0)
-        if (notes.isNotEmpty()) append("\n\nOffline guide consulted · " + notes.joinToString { it.place.substringBefore(' ') })
+        if (notes.isNotEmpty() && !request.rankStops) {
+            append("\n\nOffline guide consulted · " + notes.joinToString { it.place.substringBefore(' ') })
+        }
     }
 }

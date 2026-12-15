@@ -17,13 +17,23 @@ data class SavedTripEntity(
     @PrimaryKey val id: String,
     val title: String,
     val destination: String,
-    @ColumnInfo(defaultValue = "0") val completed: Boolean = false
+    @ColumnInfo(defaultValue = "0") val completed: Boolean = false,
+    val itinerary: String? = null
 )
 
 @Dao
 interface SavedTripDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun add(trip: SavedTripEntity)
+
+    @androidx.room.Transaction
+    suspend fun savePlan(trip: SavedTripEntity) {
+        add(trip)
+        check(updatePlan(trip.id, trip.title, trip.destination, requireNotNull(trip.itinerary)) == 1)
+    }
+
+    @Query("UPDATE saved_trips SET title = :title, destination = :city, itinerary = :plan WHERE id = :id")
+    suspend fun updatePlan(id: String, title: String, city: String, plan: String): Int
 
     @Query("UPDATE saved_trips SET completed = :done WHERE id = :id")
     suspend fun setCompleted(id: String, done: Boolean)
@@ -53,8 +63,8 @@ interface ChatDao {
 
 @Database(
     entities = [SavedTripEntity::class, ChatRow::class],
-    version = 3,
-    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3)]
+    version = 4,
+    autoMigrations = [AutoMigration(from = 1, to = 2), AutoMigration(from = 2, to = 3), AutoMigration(from = 3, to = 4)]
 )
 abstract class YatraDatabase : RoomDatabase() {
     abstract fun chatDao(): ChatDao

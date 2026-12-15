@@ -1,5 +1,81 @@
 # Project progress
 
+## CP7D · Review batch 2 ready
+
+Yatri keeps the original conversational style. Six original examples remain approved. The new batch adds 18 pending conversations with three exchanges each across six training destinations and three languages. No Adaption calls or credit use for this batch. Check ai-lab/private/batch2-review.md and record decisions by number. Do not promote unreviewed rows or Adaption rewrites.
+
+> Continue CP7D with batch 2 feedback. Preserve the approved pilot, apply edits to a new version, record only explicit approvals and check the held-out splits. Keep Yatri concise and conversational. Report remaining review work, test results and credit usage.
+
+## CP7D · 16 December 2026 · Two six-row pilots completed
+
+The project owner approved six examples including reuse rights. v2.3 applies their two first-reply edits. The Adaption connector processed six rows twice at one estimated credit each. Actual debit and remaining balance are unverified. The short configuration reduced final replies from 170–760 words to 28–41. Unsupported specifics in 3 and 6 and lost constraints elsewhere prevent promoting rewrites. Keep the six originals. See ai-lab/private/cp7d-findings.md. All 21 local tests passed. No AutoScientist training or full-pool upload occurred.
+
+> Continue CP7D from v2.3. Review the private pilot findings. Preserve six approved originals and the two edits. Prepare a diverse next review batch from the remaining candidates, de-duplicate similar patterns, protect held-out data and avoid another automatic answer rewrite. Check provider eligibility before CP8 and report costs and manual steps.
+
+## CP7D · Six-example estimate prepared
+
+The user supplied a screenshot of one account balance. The account used for the API call has not been verified. Adaption SDK 0.21.0 is installed in .gradle/cp7-env. All 18 local tests passed including simulated quote and retry checks. No live upload or estimate yet. Review ai-lab/private/pilot-review.md and record explicit decisions before using estimate.py. Keep the key out of chat and use the same account on retries.
+
+## CP7C corrections and CP7D preparation · 16 December 2026
+
+v2.2 replaces all 41 flagged rows, preserves 1,156 unchanged rows and passes the automated screen. Sixteen tests passed. All candidates still need review. The local messages-only pilot selector produced zero eligible rows. No upload, paid job or training was started.
+
+> Continue CP7D with ai-lab/README.md. Verify the selected organization and available credits, check v2.2 decisions, run repair.py and estimate a reviewed Adaptive Data pilot. Preserve both held-out splits. Keep the app offline and report actual spend and manual requirements.
+
+## CP7C · 16 December 2026 · Automated screening complete, review pending
+
+The local screen found 273 prompt patterns among 1,197 candidates after replacing catalogue names and numbers. No masked prompt matched the held-out or CP4C prompts. 41 candidates need priority review. All training and evaluation decisions remain pending. Twelve tests passed. Adaption has a linked account with read/write scopes, but this session could not call its dataset tools. Balance and cost are unverified. No uploads or spending.
+
+> Continue CP7C. Verify Adaption using list_datasets in the new session, then inspect the local CP7C review queue and prepare corrections in a separate version. Preserve reviews and holdouts. Check eligibility and estimated cost before paid processing.
+
+## CP7B · 16 December 2026 · Local diversification complete
+
+Active v2.1 has 1,197 synthetic training candidates, 399 per language. The 720 two-exchange dialogues include 324 without budgets. Standalone arithmetic fell from 540 to 45. There are 1,137 distinct normalized final answers. Ten tests passed. The 72 validation and 180 evaluation records remain byte-identical. No approvals, uploads, credit use or training yet. Reused patterns still need human review.
+
+> Continue CP7C in YatraAI. Read ai-lab/README.md and docs/YATRALM.md. Audit v2.1 reviews and repetition, preserve held-out data and check the Adaption connection, balance and cost estimates. Credits are authorized for dataset preparation and training only. Use only rights-cleared approved training messages for the Adaptive Data pilot. Check the budget and eligibility before CP8. Keep inference offline. Report tests, spending and manual requirements.
+
+## CP7 · 16 December 2026 · Local drafts ready for review
+
+[Local workflow](../ai-lab/README.md) generated 1,080 training candidates, 72 validation prompts and 180 held-out prompts across English, Hindi and Hinglish. Five regression tests passed. All 1,332 normalized prompts differ, but training has only 686 distinct normalized answers across 30 families. Half the training rows are arithmetic. Expand varied multi-turn travel examples and reduce repetition before training. Zero approvals so far. No device change, upload or credit use.
+
+Next chat prompt
+
+> Continue CP7 locally. Read ai-lab/README.md, docs/YATRALM.md and docs/ROADMAP.md. Preserve v1, private decisions and held-out prompts. Build a more diverse v2 training pool with multi-turn itinerary revisions, check semantic overlap, test and report review coverage. Require 1,000 eligible training examples and at least 150 independently reviewed evaluation prompts before CP8. No paid processing, training, publication or uploads without explicit approval.
+
+## CP6 · 16 December 2026 · Physical offline checks passed
+
+CP5 passed three physical tests on A001. Installed CP6 and confirmed the existing journal opens at Room version 4. The combined run passed all seven Android tests in 19.406 seconds with airplane mode enabled, Wi-Fi off, empty IP routes and no ADB reverse mappings. Q4 answered the Agra state question with Uttar Pradesh and an Agra guide reference. Also verified Puri inference, local planning, Compose guide display and activity editing, database reopening and multilingual FTS refresh from five to ten records. The editor test uses a controlled engine and persistence tests use temporary data. 17 app JVM and 6 backend tests passed. Zero Adaption usage. Local workspace only.
+
+New guides cover Agra, Varanasi, Udaipur, Mysuru and Amritsar. Guide.kt holds the sources and review date. Aliases identify destinations in English, Hindi and mixed queries. Coverage is limited to listed aliases and three retrieved places. The guide citation identifies the consulted reference, without verifying generated prices or every model claim. Turn off airplane mode and disconnect USB after verification.
+
+### Current handoff
+
+> Continue Yatra AI at CP7. Read README.md, docs/PROGRESS.md, ROADMAP.md and YATRALM.md. Prepare local dataset schemas, review rules, provenance tracking, split and duplicate checks and a separate evaluation set. Target 1,000 eligible training examples and at least 150 held-out prompts. Preserve offline Q4 and the existing journal. Keep all work local and obtain explicit approval before Adaptive Data, training, credit use or publication. Test and update documentation, report manual requirements and include a CP8 handoff.
+
+## CP5 · 16 December 2026 · Offline planner implemented
+
+Assistant and My Trips open an editable 1–7 day plan. YatraLM ranks a bounded list of local guide stops when coverage permits. Kotlin groups selections by day and calculates whole-rupee totals. Initial allowances of ₹600 per day and ₹1,000 per night are illustrative. Review costs, add fares, revise days and budget with short phrases, then save explicitly. Changing the number of days adjusts standard nights and preserves retained edits. Shortening requires confirmation. Room 4 stores the validated draft on a stable trip ID and keeps completion status. Existing trips without itineraries remain supported.
+
+Debug build, 17 Android JVM tests, 6 backend tests and three Pixel 3a instrumentation tests passed. Verified Q4 ranking for Puri on a 4 GB emulator, Compose editing and saving with a controlled engine, and updated trip persistence after reopening Room. The 2 GB emulator triggered the memory guard. The 4 GB emulator showed a transient Android System UI timeout during manual startup, recovered and opened the editor from My Trips. Physical CP5 verification pending. Local changes only. No Adaption spent.
+
+### Current handoff
+
+> Continue Yatra AI with CP6. Read README.md and docs/PROGRESS.md, ARCHITECTURE.md, ROADMAP.md and YATRALM.md. Check CP5 on a connected phone if available. Expand offline Indian travel knowledge with reviewed dated sources and citations, unify the planner and FTS guide catalogue, test multilingual retrieval and validate offline itinerary edits after restart. Keep local Q4, saved data and forest UI. No cloud fallback or Adaption spending. Build and test, update docs and report progress, manual requirements and a CP7 handoff.
+
+## CP4C · 16 December 2026 · Keep Lite Q4
+
+**Pretrained Lite checkpoint complete.** The no-MTP Q4 conversion matched the host digest in app cache and passed the Android JNI smoke test on A001, returning Odisha. The test removed the temporary file. Both catalogue models remain installed, with Q4 selected. Public base conversion does not establish adapter compatibility or authorize training.
+
+### Current continuation prompt
+
+> Continue Yatra AI at CP5. Read README.md, docs/PROGRESS.md, YATRALM.md, ARCHITECTURE.md and ROADMAP.md. Retain Q4_K_M and the optional Q5 model. Implement offline structured itinerary generation, validation, deterministic Kotlin INR budget calculations, revisions, editable activity trails and Room persistence. Handle missing or invalid output explicitly. Preserve the journal, animation and saved data. Do not use Adaption credits or auto-route to cloud. Build, test and document progress, remaining manual checks and a CP6 handoff. Keep changes local unless I request publication.
+
+The [idle control](../ai-lab/evaluations/cp4c-idle.csv) completed in 900.774 s with the same wake lock and no generation. Charge fell from 72% to 71% (50.67 mAh) and battery temperature fell from 37 to 31 °C. The earlier 901.345 s Q4 workload used 202.68 mAh. The observed difference was 152.01 mAh over about 15 minutes. Initial temperature, charge level and background activity were not matched. This is an approximate contrast between two whole-device runs, not a per-chat energy estimate.
+
+Collected all 12 response records from the A001 despite losing the ADB exit status. The [paired comparison](YATRALM.md) favors Q4 for this device. Q5 is available as an optional model in History. Q4 remains the default recommendation. The public Q5 download resumed from 1 MiB on the PC and passed the pinned checksum on both devices. The app's public HTTPS resume path still needs a separate Android network test.
+
+The Android build and 14 app JVM tests plus 6 backend tests passed. Local inference checks memory headroom and stops short phrase loops. The memory thresholds were tested with synthetic inputs. Avoid claiming physical low-memory recovery or comprehensive factual reliability. No cloud inference, training or paid preparation ran. Pro is deferred for RAM and Llama for template and license requirements.
+
 ## CP4B · Sustained physical run complete · 16 December 2026
 
 The [A001 raw measurements](../ai-lab/evaluations/cp4b-arm64.csv) cover 901.345 seconds unplugged with Q4_K_M, 76 full generations and 9,728 tokens. The same local Puri prompt ran repeatedly with a 128-token limit and fresh model load. Mean first output 3.748 seconds. Weighted decode 16.13 tokens/s excluding prefill and model load. First three 15.94 and last three 17.04 tokens/s. Largest first-token PSS sample 761.8 MiB. Sampling differs from the multilingual run. The final partial call was excluded from rates.
