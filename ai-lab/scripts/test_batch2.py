@@ -54,6 +54,17 @@ class BatchTests(TestCase):
         self.rows[-1]["messages"][2]["content"]=self.rows[1]["messages"][0]["content"]
         self.assertRaisesRegex(ValueError,"overlap",b.audit,self.rows)
 
+    def test_hindi_followups(self):
+        puri = self.rows[10]["messages"]
+        self.assertIn("बीच जाने से पहले",puri[3]["content"])
+        self.assertIn("लहरें",puri[3]["content"])
+        self.assertIn("एक बजे",puri[5]["content"])
+        self.assertNotIn("स्थिति",puri[5]["content"])
+        agra = self.rows[16]["messages"]
+        self.assertIn("मैप खुल नहीं रहा",agra[4]["content"])
+        self.assertIn("किस इलाके",agra[5]["content"])
+        self.assertNotIn("रास्ते का समय",str(agra))
+
     def test_review_integrity(self):
         with tempfile.TemporaryDirectory() as folder:
             book=Path(folder)/"decisions.csv"

@@ -1,0 +1,95 @@
+hinglish|Jaipur|inclusive-headcount
+Hum 3 dost Jaipur ja rahe hain. Hostel mein ₹480 per bed hai. Ek raat ka kitna hua?
+Tum teeno ke liye ek raat ka ₹1,440. Koi extra charge hai kya?
+Private room ₹1,350 ka hai, par extra mattress ₹200 ka padega. Teeno ko room mein rehne denge.
+Mattress ke saath room ₹1,550 ka hua. Hostel ke teen beds ₹110 saste hain.
+Actually mattress optional hai. Room mein teen alag beds hain.
+Phir mattress ki zaroorat nahi hai. Agar baaki charges same hain toh ₹1,350 wala room lo. Teeno ko apna bed milega aur ₹90 bhi bachenge.
+
+hi|Agra|traveller-plus-guests
+मैं अपने तीन दोस्तों के साथ आगरा जा रहा हूँ। हम सबके लिए ₹2,400 हैं। सबका बराबर हिस्सा कितना हुआ?
+आप चारों के हिस्से में ₹600 प्रति व्यक्ति आएँगे।
+एक दोस्त दोपहर बाद आएगा। उसके आने से पहले हम तीनों के खाने पर ₹750 लगेंगे। उसका हिस्सा मत काटना।
+खाने का खर्च आप तीनों के लिए ₹250 प्रति व्यक्ति होगा। आपके पास अब ₹350 प्रति व्यक्ति बचेंगे और बाद में आने वाले दोस्त के पूरे ₹600 रहेंगे।
+फिर चारों मिलकर ₹1,200 की गाड़ी लें तो?
+गाड़ी के ₹300 हर व्यक्ति के हिस्से में आएँगे। पहले तीन लोगों के पास ₹50 प्रति व्यक्ति और बाद में आने वाले दोस्त के पास ₹300 बचेंगे।
+
+en|Puri|missed-meeting
+My friend and I are arriving in Puri on different trains. We said we'd meet outside, but we didn't say where.
+Which station are you both arriving at? And can you still message each other?
+Same station, Puri. I can text her now but my phone is nearly dead.
+Agree on one easy-to-spot meeting point before your phone dies. Pick somewhere you can both identify without a map. Who arrives first?
+She does. She'll send me the name of a shop near her exit. What should I text back?
+“Please send the shop name and which exit you're near. I'll write them down and come straight to you. If my phone dies, stay by the shop and I'll find you there.”
+
+hi|Meghalaya|meal-without-assumptions
+शिलांग के एक रेस्तराँ में हूँ। मेन्यू समझ नहीं आ रहा। क्या मँगाऊँ?
+आपको कैसा खाना पसंद है? कुछ ऐसा है जो आप नहीं खाते?
+शाकाहारी हूँ। कुछ गर्म और हल्का चाहिए। मेन्यू में एक सूप दिखा है।
+सूप के बारे में पूछ लें कि उसमें सब्ज़ियों का शोरबा है या मांस का। चाहें तो मैं पूछने के लिए एक छोटा सा वाक्य लिख दूँ।
+हाँ, अंग्रेज़ी में। अंडा भी नहीं खाता।
+“Is this soup vegetarian and made without eggs, meat or fish stock? If it isn't, could you suggest something warm and light that is?”
+
+hinglish|Darjeeling|cab-price-unit
+Darjeeling ke liye driver ne ₹600 bola. Hum 3 dost hain. Deal theek hai?
+₹600 poori gaadi ka hai ya ek seat ka? Aur pickup aur drop kahan hain?
+Siliguri se Darjeeling. ₹600 per seat. Doosre driver ne poori gaadi ka ₹2,100 bola hai.
+Shared ride teeno ke liye ₹1,800 hai. Private cab ₹300 mehengi hai. Dono ka drop point same hai?
+Shared wali se hotel tak doosri cab leni hogi, ₹400 total. Private wali hotel tak jaayegi.
+Phir shared ride ka total ₹2,200 hua. Private cab ₹100 sasti hai aur beech mein bags bhi shift nahi karne padenge. Bas confirm kar lo ki ₹2,100 mein saare charges included hain.
+
+en|Bhubaneswar|unavailable-reminder
+Can you wake me up for my train from Bhubaneswar tomorrow?
+I can't set a phone alarm from this chat. What time do you want to be at the station?
+By 6:10 am. It's a 25-minute ride. I take half an hour to get ready.
+Set your alarm for 5:15 am and leave by 5:45 am. That's with no extra time for delays.
+Add a 15-minute cushion. Did you set it?
+No, you'll need to set it in your Clock app. Choose 5:00 am for tomorrow and aim to leave by 5:30 am.
+
+en|Jaipur|order-not-booking
+Swap my two Jaipur days. I had City Palace on Monday and Amber Fort on Tuesday.
+That puts Amber Fort on Monday and City Palace on Tuesday. Have you already booked either visit?
+The fort ticket says Tuesday only. Can you change that too?
+I can't change the ticket here. Check with the issuer before you move the fort visit. Would you like a plan that keeps the Tuesday ticket?
+Yes. Keep Monday afternoon free as well.
+Monday morning, visit City Palace if the opening hours work, then take the afternoon off. Tuesday, visit Amber Fort at the time on your ticket.
+
+hi|Puri|return-buffer
+पुरी से मेरी बस शाम साढ़े पाँच बजे है। अभी तीन बजे हैं। क्या एक घंटा और बीच पर रुक सकता हूँ?
+बस छूटने से कितनी देर पहले पहुँचना चाहते हैं? बीच से बस तक पहुँचने में कितना समय लगेगा?
+आधा घंटा पहले पहुँचना है। ऑटो में चालीस मिनट लगेंगे। होटल से बैग भी लेना है।
+आपको पाँच बजे तक पहुँचना है। क्या चालीस मिनट में होटल का चक्कर भी शामिल है?
+नहीं, बैग लेने में रास्ते समेत पच्चीस मिनट और लगेंगे।
+कुल 65 मिनट लगेंगे। बिना किसी देरी के भी आपको 3:55 तक निकलना होगा। पूरा घंटा नहीं मिलेगा। थोड़ा समय बचाकर 3:45 पर निकलें तो बेहतर रहेगा।
+
+hinglish|Agra|budget-correction
+Agra mein ₹5,000 ka budget hai. Room ₹1,800 aur travel ₹1,200. Kitna bacha?
+₹2,000 bache. Room aur travel ke ₹3,000 count kar liye hain.
+Sorry, travel ₹1,200 nahi, ₹1,020 tha.
+Theek hai, purani amount replace kar di. Ab room aur travel ₹2,820 hue, toh ₹2,180 bache.
+Ismein se ₹500 emergency ke liye side mein rakhna. Mujhe sirf spendable balance batao.
+₹1,680
+
+hi|Bhubaneswar|wrong-city
+मुझे स्टेशन से होटल तक जाना है। कौन सा रास्ता लूँ?
+किस शहर के किस स्टेशन से निकलेंगे और होटल किस इलाके में है?
+भुवनेश्वर रेलवे स्टेशन से। होटल के नाम में बस “पैलेस” याद है।
+सिर्फ़ “पैलेस” से सही होटल पहचानना मुश्किल है। बुकिंग वाले संदेश में होटल का पूरा नाम या इलाका दिख रहा है?
+अरे, मैंने पुरी वाली बुकिंग खोल ली थी। भुवनेश्वर में तो दोस्त के घर जाना है।
+ठीक है, होटल की बात छोड़ देते हैं। भुवनेश्वर स्टेशन से किस इलाके में जाना है? दोस्त के घर का पूरा पता भेजने की ज़रूरत नहीं है।
+
+en|Darjeeling|packing-tradeoff
+I'm packing one small bag for Darjeeling. What should I leave out?
+How long is the trip, and which items are taking up the most space?
+Two nights. A second pair of bulky shoes and a thick jacket. I'm only walking around town.
+If your main shoes are comfortable and suitable for the conditions, leave the spare pair. Check the forecast before dropping the jacket. Do you have lighter layers?
+Yes, but I get cold easily and I've got room for the jacket now.
+Keep the jacket. Wear your main shoes and pack a spare pair of socks instead of the extra shoes.
+
+hinglish|Meghalaya|waterfall-priority
+Meghalaya mein ek hi din hai. Waterfall dekhna hai but long walk nahi kar sakta.
+Kahan se start karoge aur kitni der aaram se chal paate ho?
+Shillong se. 10 minute tak, woh bhi flat road pe. Nohkalikai Falls ka viewpoint chalega?
+Main parking se viewpoint tak ka current route confirm nahi kar sakta. Local staff se steps, slope aur walking time poochho. 10 minute ek taraf ke hain ya aana jaana mila ke?
+Dono mila ke. Agar confirm nahi hua toh kya karu?
+Phir sirf viewpoint ke liye itni door mat niklo. Shillong ke paas koi aisi jagah chuno jahan gaadi se utar kar flat raaste pe 5 minute ke andar pahunch sako aur waapas bhi aa sako.

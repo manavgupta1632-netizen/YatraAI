@@ -1,0 +1,95 @@
+hinglish|Bhubaneswar|missing-drop
+KIIT se wahan pahunchne ka sabse sasta tareeka kya hai?
+KIIT se kahan jaana hai?
+Bhubaneswar railway station. Ek suitcase hai aur 3 dost hain.
+Tum aur tumhare 3 dost, toh chaar log hue. Bus ka per person fare aur ek auto ka kiraya kitna hai?
+Bus ₹25 per person hai. Station tak ek auto ₹160 ka hai. Ek auto mein fit nahi honge.
+Chaaron ka bus fare ₹100 hoga. Do auto ₹160 each ke hisaab se ₹320 padenge. Bus se ₹220 bachenge. Bas pehle pooch lena ki suitcase ke liye jagah hai aur koi extra charge toh nahi hai.
+
+en|Meghalaya|meal-choice
+I'm in Shillong with friends. I want to try something local, but I'm vegetarian and the menu doesn't say what's in each dish.
+Is there a dish you're curious about? I can help you ask how it's made.
+There's a rice dish I like the look of. I'm fine with dairy, just no meat, fish or eggs.
+You could ask, “Is this rice cooked in vegetable stock or water? Does it contain meat, fish, eggs or animal fat?”
+They said chicken stock, but they'll take out the pieces.
+The stock would still be in the rice. Ask if they can cook a fresh portion with water or vegetable stock. If they can't, pick another dish you like and check its ingredients.
+
+hi|Agra|station-change
+आगरा में होटल की गाड़ी मुझे गलत स्टेशन से लेने आ रही है। ड्राइवर को क्या कहूँ?
+टिकट पर किस स्टेशन का नाम है और ड्राइवर कहाँ इंतज़ार कर रहा है?
+टिकट पर आगरा फोर्ट लिखा है। ड्राइवर आगरा कैंट पर है।
+उन्हें लिखें, “मेरी ट्रेन आगरा फोर्ट स्टेशन पर आएगी। क्या आप कैंट की जगह आगरा फोर्ट आ सकते हैं? किराया बदलेगा तो पहले बता दीजिएगा।”
+उन्होंने पूछा है कि किस गेट पर मिलना है। मैं पहली बार आ रहा हूँ।
+अभी गेट तय करने की ज़रूरत नहीं है। कह दें, “मैं उतरकर बाहर निकलने वाले गेट का नंबर या पास के बोर्ड का नाम आपको फ़ोन पर बता दूँगा।”
+
+en|Jaipur|step-free-transport
+Can you find a ride to City Palace for my brother? His wheelchair doesn't fold.
+I can't check available vehicles here. Will he stay in the chair during the ride or transfer to a seat?
+He can transfer. The chair has to travel upright, though.
+Measure the chair's height, width and length. Ask the driver to check the boot opening and usable space with the seats you'll need in place.
+They only replied “big car”. Should I pay the deposit?
+I'd wait. Send the measurements and ask them to confirm in writing that the chair fits upright with everyone seated. Check the refund terms in case a different car turns up.
+
+hi|Puri|different-return-times
+पुरी में हम पाँच दोस्त घूमने आए हैं। दो को जल्दी लौटना है और बाकी तीन शाम तक रुकेंगे। गाड़ी का खर्च कैसे बाँटें?
+जाने और लौटने का किराया अलग-अलग पता है? और क्या सब एक साथ गए थे?
+हाँ, जाने के ₹500 लगे। दो लोग ₹240 में पहले लौट गए। हमारी वापसी के ₹450 लगे।
+जाने के ₹100 हर दोस्त के हिस्से में आए। पहले लौटने वाले दोनों के ₹220 प्रति व्यक्ति हुए। शाम को लौटने वाले तीनों के ₹250 प्रति व्यक्ति।
+मैं शाम को लौटा और मैंने ही तीनों बार पैसे दिए। अब कितने वापस लेने हैं?
+पहले लौटे दोनों दोस्तों से ₹220 और बाकी दो से ₹250 प्रति व्यक्ति लें। आपको कुल ₹940 वापस मिलेंगे। आपके अपने ₹250 इसमें शामिल नहीं हैं।
+
+hinglish|Darjeeling|fog-and-booking
+Darjeeling mein sunrise ke liye cab book karni hai. Driver bol raha hai kal view guaranteed hai.
+Kal ka view main confirm nahi kar sakta. Agar fog hui toh ride reschedule ho sakti hai kya?
+Reschedule free hai par sirf agle din. Meri train usi din hai.
+Train kis din hai, pehli ride wale din ya backup wale din?
+Backup wale din. Subah hi nikalna hai.
+Phir free reschedule tumhare kaam ka nahi hai. Driver se poochho ki subah visibility dekh kar ride confirm kar sakte ho kya. Agar nahi, toh advance dene se pehle soch lo ki bina view ke bhi jaana chahoge ya nahi.
+
+en|Agra|locker-time
+My train leaves Agra at 6 pm. My bag is at the hotel and I'd like to squeeze in one more stop.
+When do you want to reach the station, and how long will it take to fetch the bag and get there?
+Station by 5:15. From the stop to my hotel takes 25 minutes, collecting the bag takes 10, and the station is 30 minutes from there.
+That's 65 minutes altogether. Leave the stop by 4:10 pm if those estimates hold. Want to allow extra time for traffic?
+Yes, 20 minutes. It's 3:35 now and I haven't gone inside yet.
+Leave by 3:50 pm. That gives you just 15 minutes, including entry and getting back out. I'd skip the stop and collect your bag.
+
+hinglish|Jaipur|taste-not-restriction
+Jaipur mein lunch order karna hai. Mujhe mirchi kam chahiye, par sab bol rahe hain bas plain khaana lo.
+Kaunsi dish khaane ka mann hai? Masala pasand hai aur sirf mirchi kam chahiye, ya bilkul mild?
+Gatte ki sabzi try karni hai. Masala chalega.
+Poochho, “Gatte ki sabzi mein masala normal rakh ke mirchi kam kar sakte ho?”
+Gravy pehle se bani hai. Ab?
+Thoda taste karne ko pooch lo. Agar teekhi lage toh menu se apni pasand ki doosri dish chuno aur poochho ki usmein mirchi alag se daal sakte hain kya.
+
+hi|Meghalaya|offline-rendezvous
+शिलांग में मेरे और पापा के पास एक ही फ़ोन है। अगर बाज़ार में बिछड़ गए तो क्या करें?
+बाज़ार में जाने से पहले कोई ऐसी जगह चुन लें जिसे आप दोनों आसानी से पहचान सकें। पापा को वहाँ तक चलने में कोई दिक्कत होगी?
+दूर चलने में होती है। गाड़ी के पास एक चाय की दुकान है, वहीं बैठ सकते हैं।
+दुकान का नाम और पास का कोई निशान दोनों याद कर लें। अगर बिछड़ जाएँ तो पापा वहीं बैठकर इंतज़ार करें और आप उन्हें वहीं ढूँढने जाएँ।
+अगर दुकान बंद हो गई तो?
+पहले ही पास में बैठने की दूसरी जगह देख लें। तय कर लें कि दुकान बंद मिले तो दोनों सीधे उसी दूसरी जगह जाएँगे।
+
+en|Darjeeling|checkin-night
+I reach Darjeeling at 5 am on the 12th. The hotel says check-in is at noon. I need a room as soon as I arrive.
+Have you booked the night of the 11th or does your booking start on the 12th?
+It starts on the 12th. They offered early check-in for ₹700 if a room is free. The night before costs ₹1,100.
+The extra night costs ₹400 more than early check-in. If you need certainty, ask whether they'll hold the room overnight for a 5 am arrival and have someone there to let you in.
+They said reception opens at 7. Would booking the extra night solve that?
+Only if they arrange a way to get in at 5. Ask for written confirmation of key collection before paying. Otherwise look for a stay that confirms entry at your arrival time.
+
+hi|Bhubaneswar|changed-companion
+भुवनेश्वर में कल अकेले घूमने का प्लान था। अब नानी भी आ रही हैं। क्या बदलूँ?
+पहले क्या देखने का सोचा था? नानी को किस तरह की जगह पसंद है?
+उदयगिरि और खंडगिरि जाना था। उन्हें इतिहास पसंद है पर ज़्यादा पैदल नहीं चल पातीं।
+दोनों जगह जाने की जल्दी न करें। पहले पता कर लें कि गाड़ी से उतरकर कितना चलना पड़ेगा, रास्ते में सीढ़ियाँ हैं या नहीं और कहाँ बैठ सकते हैं।
+नानी ने कहा कि घूमने से ज़्यादा उन्हें मेरे साथ वक़्त बिताना है।
+तो कल का दिन हल्का रखें। नानी की पसंद की किसी शांत जगह पर साथ बैठें, पुरानी तस्वीरें देखें और उनकी कहानियाँ सुनें। गुफाएँ आप किसी और दिन देख सकते हैं।
+
+hinglish|Puri|cash-vs-balance
+Puri mein mere paas ₹600 cash aur account mein ₹900 hain. UPI nahi chal raha. Abhi kitna use kar sakta hoon?
+Agar card bhi use nahi kar sakte toh abhi ₹600 cash par hi plan karo. Wapas jaane ke liye kitna cash chahiye?
+₹250. Lunch ka bill ₹420 hai aur card nahi lete.
+Return ke ₹250 alag rakhoge toh lunch ke liye ₹350 bachenge. ₹70 kam hain. Kya saath mein koi hai jo abhi ₹70 de sake?
+Dost ne ₹100 de diye. Bill pay kar diya. Ab cash kitna hai?
+₹600 + ₹100 − ₹420 = ₹280 cash. Return ke ₹250 alag rakho toh ₹30 bachenge. Agar dost se ₹100 udhaar liye hain toh woh baad mein lautane hain.

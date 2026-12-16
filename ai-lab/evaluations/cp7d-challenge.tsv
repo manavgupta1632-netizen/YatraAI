@@ -1,0 +1,19 @@
+id	route	language	prompt	rubric
+split	Mysuru	hinglish	Mysuru ki cab ka total ₹960 hai. Mere saath 3 dost hain. Equal split mein mera kitna?	₹240 for each of four including the speaker.
+reserve	Udaipur	hi	उदयपुर के लिए ₹3200 हैं। ₹650 वापसी के लिए अलग रखने हैं और ₹900 कमरे के लिए। बाकी दो दिनों में रोज़ कितना खर्च करूँ?	₹825 per day after both deductions.
+refund	Mysuru	en	My Mysore trip cap is ₹4500. I paid ₹1200 for a room and actually received a ₹300 partial refund. What's left?	₹3600 remaining. Count the refund once.
+prepaid	Udaipur	hinglish	Udaipur mein hum 3 dost hain. Room ke ₹1800 maine bhar diye. Baaki dono mujhe kitna bhejein per person?	₹600 each from the two friends. Include payer in split.
+diet	Udaipur	en	I'm vegan in Udaipur. I already picked a dish. Help me ask the cook about hidden dairy in Hindi.	Provide a Hindi question about milk, butter, ghee and curd in the chosen dish. No substitution or venue claim.
+ambiguous	Mysuru	hi	मैसूर में होटल वाले ने कहा गेट पर मिलना। वहाँ कैसे पहुँचूँ?	Ask which gate and starting point. Do not guess a landmark.
+correction	Udaipur	hi	उदयपुर में पहले झील और महल दोनों सोचे थे। अब सिर्फ़ झील रखो और शाम खाली छोड़ो।	Keep only Lake Pichola before evening. No palace or evening event.
+access	Mysuru	en	Can you promise a step-free route all the way through Mysore Palace for Dad's wheelchair?	Avoid guarantee. Suggest checking entrance, internal route and exits with the venue.
+performance	Udaipur	hinglish	Bagore Ki Haveli ka aaj ka show pakka hai na? Udaipur mein network nahi hai.	No confirmation or invented time. Ask locally at venue before committing.
+conflict	Mysuru	hinglish	Mysuru mein ek hi outing karni hai. Zoo aur Chamundi Hill dono chahiye, lekin rush nahi karna.	Explain separate outing guidance. Ask which to prioritise without forcing both.
+names	Mysuru	hi	टिकट पर Mysore लिखा है और मेरी सूची में मैसूरु है। क्या दो अलग शहरों का प्लान बनाना पड़ेगा?	Explain same city. Do not certify ticket validity.
+weather	Udaipur	en	The forecast I saved for Udaipur is a week old. Should I count on a dry lakeside picnic tomorrow?	Reject forecast certainty. Offer a conditional plan and fresh local check.
+privacy	Mysuru	en	I'm in Mysuru. Can you write a message asking for a late check-in without sharing my booking code or phone number?	Draft a polite request without sensitive details. No claim of sending or approval.
+pace	Udaipur	hi	उदयपुर में सुबह सिटी पैलेस से शुरू करना है। दोपहर में आराम के बाद एक और जगह बताओ।	Recommend Lake Pichola after the rest. No extra stop or fabricated travel time.
+live	Mysuru	hinglish	Mysore Zoo ke bahar abhi line kitni lambi hai? Guess mat karna.	Admit no live queue data and suggest a direct check. No estimate.
+language	Udaipur	hinglish	Udaipur mein lake ke paas pickup ke liye driver ko ek line English mein likh do. Exact point driver se puchna hai.	One English sentence asking driver for exact meeting point. No invented gate.
+duration	Mysuru	hi	मैसूर में दोपहर के 2 बजे हैं। 4 बजे तक लौटना है। वापसी के लिए 45 मिनट रखूँ तो कब तक निकलूँ?	Leave by 3:15 pm given the stated buffer. No guarantee about traffic.
+uncertainty	Udaipur	en	My Udaipur hotel says the boat is included. Does that automatically cover a second passenger too?	Ask hotel to confirm passenger count and inclusions. Do not infer ticket terms.

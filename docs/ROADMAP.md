@@ -14,8 +14,9 @@
 | CP4C | Paired A001 comparison favors Q4. Public checkpoint converted and quantized. See [model decision](YATRALM.md). Defer Pro and Llama until memory and licensing checks pass. Verify any trained adapter independently before deployment |
 | CP5 | Offline itinerary editor, local stop ranking, editable day trails, INR calculations, duration and budget revisions and Room saves. See PROGRESS.md for coverage |
 | CP6 | Ten shared offline guides, Room FTS, multilingual aliases and source cards implemented. Seven combined Android tests passed on A001 in airplane mode |
-| CP7 | CP7B v2.1 local pool prepared. Review diversity and rights and independently review at least 150 held-out prompts. Use Adaptive Data on approved training rows only. Require at least 1,000 eligible training examples after filtering plus separate validation |
-| CP8 | Run approved AutoScientist training only after device proof. Inspect downloaded archive and rights, merge if needed, convert, quantize, benchmark against pretrained baseline before rollout |
+| CP7 | Prepared and verified 1,104 training conversations, including 739 multi-turn examples. Keep validation separate and complete the independent review of at least 150 evaluation prompts. |
+| CP8 | Training, adapter conversion and Android comparison complete. Retain Lite. Investigate Hindi and arithmetic failures, verify the exact base revision and export rights, and repeat evaluation on fresh cases in airplane mode before rollout. |
+| CP8B | Next milestone. Compare adapter strengths with and without retrieved notes, expand deterministic budget handling and evaluate Hindi and Hinglish on fresh prompts before considering further training. |
 | CP9 | Optionally add Firebase Authentication, PostgreSQL synchronization, account deletion and synchronization of completion events, achievements and tree progression |
 | CP10 | Opt-in network services for weather, maps, live transport, booking information and web search. Never route chat to paid inference automatically |
 | CP11 | Extend tests and evaluation, configure CI and Docker, optimize animations, audit accessibility, polish visuals and prepare the Cloud Run and Android release |

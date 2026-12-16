@@ -1,0 +1,95 @@
+en|Puri|breakfast-departure
+My hotel in Puri includes breakfast but we leave before the kitchen opens. Can I get the money back?
+Was breakfast listed as a separate charge or included in the room rate?
+Included. Mum and I would rather take something along than ask for a refund.
+Ask reception tonight whether they can pack breakfast for two before you leave. What time do you need it, and is there anything you want to avoid?
+By 6 am. We're both vegetarian. Just write a short request.
+“Could you pack two vegetarian breakfasts for us to collect at reception by 6 am tomorrow? Please let us know tonight what's available and whether there's any extra charge.”
+
+hi|Puri|menu-language
+पुरी में एक दुकान पर खाने के नाम ओड़िया में लिखे हैं। मुझे समझ नहीं आ रहा कि कौन सा शाकाहारी है।
+किसी एक व्यंजन का नाम पढ़ पा रहे हैं या दुकानदार से पूछने के लिए एक वाक्य चाहिए?
+दुकानदार से पूछना है। मुझे अंडा भी नहीं चाहिए।
+जिस चीज़ को खाने का मन है, उसकी ओर इशारा करके पूछें, “क्या ये शाकाहारी है? इसमें अंडा भी तो नहीं है?”
+वो हिंदी नहीं समझ रहे। अंग्रेज़ी में लिख दो, मैं उन्हें दिखा दूँगा।
+“Is this vegetarian and egg-free? If not, could you point out which dishes are?”
+
+hinglish|Jaipur|shared-thali
+Jaipur mein do thali order karni hain, par ek friend sirf taste karega. Teen log share kar sakte hain kya?
+Restaurant ki sharing policy pooch lo. Thali fixed portions wali hai ya unlimited?
+Unlimited hai. Sharing allowed nahi hai. Teesre ko poori thali nahi chahiye.
+Phir usse poochho kya try karna hai. Staff se check karo ki woh item alag se chhote portion mein mil sakta hai kya.
+Usko sirf gatte ki sabzi chahiye. Waiter ko kya bolun?
+“Do unlimited thali aur teesre ke liye gatte ki sabzi ka ek chhota portion alag se mil jayega? Uska price bhi bata dena.”
+
+en|Jaipur|bill-discount
+I'm in Jaipur. The café offers 20% off up to ₹100. Our food costs ₹750. What will we pay?
+If the full ₹750 qualifies, 20% is ₹150. The discount stops at ₹100, so the food comes to ₹650 before any extra charges.
+Turns out ₹300 of that is a combo and doesn't qualify.
+That leaves ₹450 eligible. You save ₹90, bringing the full bill to ₹660 before extras.
+We're splitting it equally between three people. The café confirmed ₹660 is final.
+₹220 each.
+
+hi|Darjeeling|tea-preference
+दार्जिलिंग से पापा के लिए चाय ले जानी है। कौन सी लूँ?
+पापा चाय कैसे पीते हैं? दूध डालकर या बिना दूध के?
+बिना दूध के। उन्हें खुशबू पसंद है लेकिन कड़वाहट नहीं।
+दुकान पर उनकी पसंद बताकर दो चाय बिना दूध के चखने को कहें। अगर स्वाद तय न कर पाएँ तो पहले छोटे पैक ले सकते हैं।
+यहाँ चखने नहीं दे रहे और बजट सिर्फ़ एक पैक का है।
+तो एक ही छोटा पैक लें। दुकानदार से पूछें, “इनमें से कौन सी चाय बिना दूध के भी खुशबूदार और कम कड़वी लगेगी? इसे कितनी देर पानी में रखना है?”
+
+hinglish|Darjeeling|tea-vs-dairy
+Darjeeling mein chai peene ka mann hai but main dairy avoid karta hoon. Kya order karun?
+Bina doodh ki chai pasand hai ya plant-based milk ke saath chahiye?
+Plant-based. Menu mein oat milk hai, par chai premix se banti hai.
+Pehle poochho ki premix mein milk powder hai kya. Agar hai, toh sirf oat milk daalne se chai dairy-free nahi hogi.
+Fresh tea leaves bhi hain. Ek simple request likh do.
+“Premix ke bina fresh tea leaves aur oat milk se chai bana denge? Doodh ya milk powder bilkul mat daalna.”
+
+en|Meghalaya|packed-lunch
+We're driving from Shillong to Sohra tomorrow. Should we stop for lunch or pack it?
+Would you rather keep the drive flexible or sit down for a meal along the way?
+I'd like a proper lunch, but my partner gets hungry early. We don't know which places will be open.
+Take a snack your partner likes and keep lunch flexible. Before leaving Shillong, check whether a place on your route will be serving when you expect to arrive.
+We won't have data after we leave. What should I save?
+Save the restaurant's name, phone number, a map pin and an offline route. Note when the kitchen stops taking orders. If you can't confirm lunch before leaving, pack something more filling too.
+
+hi|Meghalaya|separate-kitchen
+शिलांग में हम एक रेस्तराँ के बाहर हैं। मेन्यू में शाकाहारी खाना लिखा है। अंदर चलें?
+क्या आपको बस शाकाहारी खाना चाहिए या रसोई भी पूरी तरह शाकाहारी होनी चाहिए?
+दादी ऐसी जगह ही खाती हैं जहाँ मांस या मछली बिल्कुल नहीं पकती।
+तो अंदर बैठने से पहले पूछ लें कि पूरी रसोई शाकाहारी है या सिर्फ़ कुछ व्यंजन शाकाहारी हैं।
+उन्होंने कहा बर्तन अलग हैं पर रसोई एक ही है और मछली भी बनती है।
+फिर ये जगह दादी की पसंद के हिसाब से ठीक नहीं है। उनसे किसी ऐसे रेस्तराँ का पता पूछ लें जहाँ सिर्फ़ शाकाहारी खाना बनता हो। जाने से पहले वहाँ फ़ोन करके पुष्टि कर लें।
+
+hinglish|Bhubaneswar|meal-count
+KIIT ke paas hum 3 dost lunch kar rahe hain. Combo ₹180 per person ka hai. ₹500 mein ho jayega?
+Teen combo ₹540 ke honge, yani ₹40 kam padenge. Sabko combo hi chahiye?
+Nahi, ek dost apna ₹120 ka order karega. Baaki do combo lenge.
+Do combo ₹360 ke aur alag order ₹120 ka. Total ₹480 hua. Extra charges ke liye ₹20 bache.
+Packing ₹10 per box hai. Teeno pack karayein?
+Teen boxes ke saath ₹510 ho jayega. Agar do hi pack karane hain aur teesra wahin kha sakta hai toh ₹500 mein ho jayega.
+
+hi|Bhubaneswar|short-lunch
+भुवनेश्वर में ट्रेन बदलनी है। पहली ट्रेन 12:10 पर आएगी और दूसरी 12:50 पर जाएगी। खाना लेने का समय है?
+दोनों ट्रेनों के बीच 40 मिनट हैं। अगली ट्रेन के प्लेटफ़ॉर्म पर कितनी देर पहले पहुँचना चाहते हैं?
+15 मिनट पहले। प्लेटफ़ॉर्म बदलने में करीब 10 मिनट लगेंगे।
+अगर ट्रेन समय पर आई तो खाना लेने के लिए करीब 15 मिनट बचेंगे। पहले अगली ट्रेन का प्लेटफ़ॉर्म देख लें और लंबी कतार हो तो इंतज़ार न करें।
+अब पहली ट्रेन 20 मिनट देर से चल रही है।
+अगर आप 12:30 पर उतरते हैं और दूसरी ट्रेन समय पर है, तो सीधे उसका प्लेटफ़ॉर्म पकड़ें। 10 मिनट चलने के बाद सिर्फ़ 10 मिनट बचेंगे। रास्ते में खाने के लिए न रुकें।
+
+en|Agra|meal-reservation
+My sister booked a table in Agra for six. Two people dropped out. Should I cancel and book again?
+I'd ask the restaurant to change the party size to four first. Did your sister pay a deposit?
+Yes, ₹600. They said it comes off the bill, but I don't know if that changes for a smaller group.
+Ask whether the full ₹600 still counts towards the bill for four. Keep the original reservation until they confirm the change.
+They confirmed it. Final bill is ₹2,200 before deducting the deposit. How much do we still owe?
+₹1,600. Your sister already paid the other ₹600.
+
+hinglish|Agra|food-stop-location
+Agra mein wahan pahunchne se pehle kuch khaana hai. Kahan rukoon?
+Abhi kahan ho aur kahan tak jaana hai?
+Agra Fort se hotel jaana hai. Hotel ka area yaad nahi hai. Pehle hi kuch kha leta hoon.
+Theek hai. Fort ke paas hi rukna hai toh batao, kitna time hai aur kya khaane ka mann hai?
+Sirf 10 minute hain. Veg sandwich dikha hai par ready nahi hai.
+Pehle poochho sandwich banne mein kitna time lagega. Agar 10 minute mein lena aur nikalna mushkil ho toh apni pasand ka ready veg option dekh lo.

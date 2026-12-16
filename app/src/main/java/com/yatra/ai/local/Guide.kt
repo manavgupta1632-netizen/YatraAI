@@ -34,12 +34,15 @@ abstract class GuideDatabase : RoomDatabase() {
 
 internal const val guideReviewed = "16 Dec 2026"
 
+internal data class Waterfall(val name: String, val nearbyTown: String)
+
 internal data class DestinationGuide(
     val aliases: String,
     val region: String,
     val stops: List<String>,
     val advice: String,
-    val source: String
+    val source: String,
+    val waterfall: Waterfall? = null
 ) {
     val name = aliases.substringBefore(' ')
     val keys = aliases.lowercase().split(' ')
@@ -58,7 +61,8 @@ internal val catalogue = listOf(
         "https://www.incredibleindia.gov.in/en/west-bengal/darjeeling"),
     DestinationGuide("Meghalaya Shillong Sohra Cherrapunji मेघालय शिलांग सोहरा चेरापूंजी", "Meghalaya", listOf("Shillong", "Sohra", "Nohkalikai Falls"),
         "Sohra is also called Cherrapunji. Nohkalikai Falls is near Sohra. Check road access before leaving Shillong.",
-        "https://www.incredibleindia.gov.in/en/meghalaya/cherrapunjee/nohkalikai-falls"),
+        "https://www.incredibleindia.gov.in/en/meghalaya/cherrapunjee/nohkalikai-falls",
+        waterfall = Waterfall("Nohkalikai Falls", "Sohra")),
     DestinationGuide("Bhubaneswar भुवनेश्वर", "Odisha", listOf("Old Town", "Udayagiri caves", "Khandagiri caves"),
         "Group Udayagiri and Khandagiri caves together. Visit the Old Town temple district separately.",
         "https://odishatourism.gov.in/en/destinations/bhubaneswar"),

@@ -10,6 +10,18 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Test
 
 class GuideTest {
+    @Test fun offlineGroupFareIncludesSpeaker() = runBlocking {
+        val engine = LlamaEngine(InstrumentationRegistry.getInstrumentation().targetContext)
+        for ((group, expected) in listOf("Mere saath 3 dost" to "₹240", "Hum 3 dost" to "₹320")) {
+            val reply = StringBuilder()
+            engine.answer(com.yatra.ai.data.remote.Request(
+                "Mysuru ki cab ka total ₹960 hai. $group hain. Equal split mein mera kitna?",
+                null, false, emptyList()
+            )) { reply.append(it) }
+            check(reply.endsWith("= $expected per person."))
+        }
+    }
+
     @Test fun localChatConsultsNewGuide() = runBlocking {
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
         val engine = LlamaEngine(ctx)

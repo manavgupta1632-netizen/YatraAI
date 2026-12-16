@@ -100,7 +100,13 @@ internal fun AssistantScreen(history: DemoHistory, showHistory: () -> Unit, open
                         shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.primary) {
                         Text(turn.question, Modifier.padding(14.dp))
                     }
-                    if (turn.reply.isNotEmpty()) Text(turn.reply)
+                    if (turn.reply.isNotEmpty()) {
+                        if (chat.local && GUIDE_ANSWER_MARKER !in turn.reply) {
+                            Text("Offline AI · Verify costs, timings and access locally.",
+                                style = MaterialTheme.typography.labelSmall)
+                        }
+                        Text(turn.reply)
+                    }
                     if (typing && index == chat.turns.lastIndex) {
                         Text(if (chat.local) "Thinking offline…" else if (turn.reply.isEmpty()) "Connecting…" else "Receiving reply…")
                     } else if (index == chat.turns.lastIndex && chat.error != null) {
@@ -113,8 +119,7 @@ internal fun AssistantScreen(history: DemoHistory, showHistory: () -> Unit, open
                         }
                     } else if (turn.reply.isNotEmpty()) {
                         if (chat.local) {
-                            turn.reply.substringAfterLast("\n\nOffline guide consulted · ", "")
-                                .split(", ").mapNotNull(::guideFor).forEach { GuideCard(it) }
+                            replyGuides(turn.reply).forEach { GuideCard(it) }
                         }
                         turn.plan?.let { SampleRow(it) { open(it) } }
                         TextButton(onClick = { clipboard.setText(AnnotatedString(turn.reply)) }) { Text("Copy reply") }

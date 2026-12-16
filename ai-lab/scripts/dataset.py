@@ -35,7 +35,7 @@ def norm(text):
 
 
 def guides():
-    pattern = r'DestinationGuide\("([^"]+)", "([^"]+)", listOf\(([^)]+)\),\s*"[^"]+",\s*"(https://[^"]+)"\)'
+    pattern = r'DestinationGuide\("([^"]+)", "([^"]+)", listOf\(([^)]+)\),\s*"[^"]+",\s*"(https://[^"]+)"(?=[,)])'
     result = {}
     for aliases, region, places, url in re.findall(pattern, GUIDE.read_text(encoding="utf8")):
         result[aliases.split()[0]] = (region, re.findall('"([^"]+)"', places), url)

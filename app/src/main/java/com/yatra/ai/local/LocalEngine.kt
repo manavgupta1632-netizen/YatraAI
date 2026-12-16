@@ -37,6 +37,7 @@ internal fun canLoadModel(available: Long, threshold: Long, low: Boolean, size: 
 class NativeBridge(private val sink: (ByteArray) -> Boolean) {
     fun piece(bytes: ByteArray) = sink(bytes)
     external fun generate(path: String, prompt: ByteArray, limit: Int): Int
+    external fun generateWithAdapter(path: String, prompt: ByteArray, limit: Int, adapter: String): Int
     companion object {
         val available by lazy {
             try { System.loadLibrary("yatralm"); true } catch (_: UnsatisfiedLinkError) { false }
@@ -81,8 +82,16 @@ class LlamaEngine @Inject constructor(@ApplicationContext context: Context) : Lo
 
     override suspend fun answer(request: Request, append: (String) -> Unit) {
         require(!request.live)
+        travelToolAnswer(request)?.let {
+            append(it)
+            return
+        }
         val notes = guide.notes().retrieve(request.question).ifEmpty {
             guide.notes().retrieve(request.turns.lastOrNull()?.question.orEmpty())
+        }
+        guideAnswer(request, notes)?.let {
+            append(it + GUIDE_ANSWER_MARKER + notes.single().place.substringBefore(' '))
+            return
         }
         val job = currentCoroutineContext().job
         val output = java.io.ByteArrayOutputStream()
@@ -123,7 +132,7 @@ class LlamaEngine @Inject constructor(@ApplicationContext context: Context) : Lo
         }
         check(count > 0 && sent > 0)
         if (notes.isNotEmpty() && !request.rankStops) {
-            append("\n\nOffline guide consulted · " + notes.joinToString { it.place.substringBefore(' ') })
+            append(GUIDE_CONTEXT_MARKER + notes.joinToString { it.place.substringBefore(' ') })
         }
     }
 }

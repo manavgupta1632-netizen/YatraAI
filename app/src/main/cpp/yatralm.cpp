@@ -5,9 +5,8 @@
 #include <mutex>
 #include <algorithm>
 
-extern "C" JNIEXPORT jint JNICALL
-Java_com_yatra_ai_local_NativeBridge_generate(JNIEnv *env, jobject self, jstring path,
-                                              jbyteArray prompt, jint limit) {
+static jint runModel(JNIEnv *env, jobject self, jstring path,
+                     jbyteArray prompt, jint limit, jstring adapterPath) {
     static std::once_flag init;
     std::call_once(init, [] { llama_backend_init(); });
     auto callback = env->GetMethodID(env->GetObjectClass(self), "piece", "([B)Z");
@@ -32,9 +31,23 @@ Java_com_yatra_ai_local_NativeBridge_generate(JNIEnv *env, jobject self, jstring
     cp.n_batch = 256;
     cp.n_ubatch = 128;
     cp.n_threads = cp.n_threads_batch = 3;
+    std::unique_ptr<llama_adapter_lora, decltype(&llama_adapter_lora_free)> adapter(
+        nullptr, llama_adapter_lora_free);
+    if (adapterPath) {
+        const char *name = env->GetStringUTFChars(adapterPath, nullptr);
+        if (!name) return -4;
+        adapter.reset(llama_adapter_lora_init(model.get(), name));
+        env->ReleaseStringUTFChars(adapterPath, name);
+        if (!adapter) return -4;
+    }
     std::unique_ptr<llama_context, decltype(&llama_free)> ctx(
         llama_init_from_model(model.get(), cp), llama_free);
     if (!ctx) return -3;
+    if (adapter) {
+        auto *handle = adapter.get();
+        float scale = 1.f;
+        if (llama_set_adapters_lora(ctx.get(), &handle, 1, &scale)) return -4;
+    }
     std::unique_ptr<llama_sampler, decltype(&llama_sampler_free)> sampler(
         llama_sampler_init_greedy(), llama_sampler_free);
     auto emit = [&](const char *data, int size) {
@@ -59,4 +72,16 @@ Java_com_yatra_ai_local_NativeBridge_generate(JNIEnv *env, jobject self, jstring
         if (i+1 < limit && llama_decode(ctx.get(), llama_batch_get_one(&id, 1))) return -3;
     }
     return limit;
+}
+
+extern "C" JNIEXPORT jint JNICALL
+Java_com_yatra_ai_local_NativeBridge_generate(JNIEnv *env, jobject self, jstring path,
+                                              jbyteArray prompt, jint limit) {
+    return runModel(env, self, path, prompt, limit, nullptr);
+}
+
+extern "C" JNIEXPORT jint JNICALL
+Java_com_yatra_ai_local_NativeBridge_generateWithAdapter(JNIEnv *env, jobject self, jstring path,
+                                              jbyteArray prompt, jint limit, jstring adapter) {
+    return adapter ? runModel(env, self, path, prompt, limit, adapter) : -4;
 }

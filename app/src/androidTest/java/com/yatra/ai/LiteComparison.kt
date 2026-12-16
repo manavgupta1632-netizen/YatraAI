@@ -12,11 +12,7 @@ import org.junit.*
 import java.io.*
 
 class LiteComparison {
-    @Test fun convertedCheckpoint() = runBlocking {
-        val args = InstrumentationRegistry.getArguments()
-        Assume.assumeTrue(args.getString("rehearsal") == "yes")
-        val ctx = InstrumentationRegistry.getInstrumentation().targetContext
-        val file = File(ctx.cacheDir, "cp4c-rehearsal.gguf")
+    private fun sha256(file: File): String {
         val hash = java.security.MessageDigest.getInstance("SHA-256")
         file.inputStream().use { stream ->
             val block = ByteArray(131072)
@@ -26,7 +22,15 @@ class LiteComparison {
                 hash.update(block, 0, n)
             }
         }
-        check(hash.digest().joinToString("") { "%02x".format(it) } == args.getString("sha256"))
+        return hash.digest().joinToString("") { "%02x".format(it) }
+    }
+
+    @Test fun convertedCheckpoint() = runBlocking {
+        val args = InstrumentationRegistry.getArguments()
+        Assume.assumeTrue(args.getString("rehearsal") == "yes")
+        val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+        val file = File(ctx.cacheDir, "cp4c-rehearsal.gguf")
+        check(sha256(file) == args.getString("sha256"))
         check(NativeBridge.available)
         val text = ByteArrayOutputStream()
         val bridge = NativeBridge { text.write(it); true }
@@ -40,7 +44,9 @@ class LiteComparison {
 
     @Test fun pairedPrompts() = runBlocking {
         val args = InstrumentationRegistry.getArguments()
-        Assume.assumeTrue(args.getString("compareLite") == "yes")
+        val compare2B = args.getString("compare2B") == "yes"
+        val cp8 = args.getString("compareCP8") == "yes"
+        Assume.assumeTrue(cp8 || compare2B || args.getString("compareLite") == "yes")
         val ctx = InstrumentationRegistry.getInstrumentation().targetContext
         val power = ctx.getSystemService(PowerManager::class.java)
         fun thermal() = if (Build.VERSION.SDK_INT >= 29) power.currentThermalStatus else -1
@@ -48,14 +54,30 @@ class LiteComparison {
             ?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1) ?: -1
         val store = ModelStore(ctx)
         val selected = store.selected
-        val models = Lite.entries.associateWith {
+        val adapter = File(ctx.noBackupFilesDir, "cp8-lora.gguf")
+        val models = if (cp8) {
+            val base = File(ctx.noBackupFilesDir, "cp8-base.gguf")
+            check(sha256(base) == "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223")
+            check(sha256(adapter) == "53ae36a0a5377fc82651e225626e9f3c8304c989cd33b22034d64700f8157068")
+            linkedMapOf("base" to base, "yatralm" to base)
+        } else if (compare2B) {
+            val lite = store.file(Lite.Q4_K_M)
+            check(store.verify(lite, Lite.Q4_K_M))
+            val candidate = File(ctx.noBackupFilesDir, "cp7-2b.gguf")
+            check(candidate.length() == 1280835840L)
+            check(sha256(candidate) == "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223")
+            linkedMapOf("Q4_K_M" to lite, "2B_Q4_K_M" to candidate)
+        } else Lite.entries.associateWith {
             val staged = File(ctx.noBackupFilesDir, "cp4c-q5.gguf")
             val file = if (it == Lite.Q5_K_M && staged.exists()) staged else store.file(it)
             check(store.verify(file, it)) { "Missing or invalid $it" }
             file
-        }
+        }.mapKeys { it.key.name }
         check(NativeBridge.available)
-        val prompts = listOf(
+        val prompts = if (cp8) {
+            File(ctx.noBackupFilesDir, "cp8.tsv").readLines().drop(1)
+                .map { it.split('\t')[3] }.also { check(it.size == 18) }
+        } else listOf(
             "Suggest a two-day vegetarian itinerary for Puri under INR 5000.",
             "जयपुर में एक दिन में क्या देखें?",
             "Meghalaya mein waterfalls dekhne ke liye kahan jaun?",
@@ -63,15 +85,23 @@ class LiteComparison {
             "मेघालय में सोहरा के पास किस झरने को देख सकते हैं?",
             "Jaipur mein Hawa Mahal ke saath old city mein aur kya dekhu? One sentence."
         )
-        val log = File(ctx.noBackupFilesDir, "cp4c.jsonl")
+        val log = File(ctx.noBackupFilesDir, if (cp8) "cp8.jsonl" else if (compare2B) "cp7-2b.jsonl" else "cp4c.jsonl")
         log.writeText("")
         val db = Room.inMemoryDatabaseBuilder(ctx, GuideDatabase::class.java).build()
         try {
             for ((index, q) in prompts.withIndex()) {
                 val input = promptFor(Request(q, null, false, emptyList()), db.notes().retrieve(q)).toByteArray()
-                val order = if (index % 2 == 0) Lite.entries else Lite.entries.reversed()
+                val order = if (index % 2 == 0) models.keys.toList() else models.keys.reversed()
                 for (model in order) {
                     check(thermal() < 3 && temp() < 400)
+                    if (compare2B || cp8) {
+                        val ram = android.app.ActivityManager.MemoryInfo()
+                        ctx.getSystemService(android.app.ActivityManager::class.java).getMemoryInfo(ram)
+                        val bytes = models.getValue(model).length() + if (cp8) adapter.length() else 0L
+                        check(canLoadModel(ram.availMem, ram.threshold, ram.lowMemory, bytes)) {
+                            "Insufficient memory for $model, available=${ram.availMem}, threshold=${ram.threshold}"
+                        }
+                    }
                     val out = ByteArrayOutputStream()
                     var first = 0L
                     var last = 0L
@@ -87,9 +117,11 @@ class LiteComparison {
                         !interrupted
                     }
                     val start = SystemClock.elapsedRealtime()
-                    val n = bridge.generate(models.getValue(model).path, input, 128)
+                    val path = models.getValue(model).path
+                    val n = if (model == "yatralm") bridge.generateWithAdapter(path, input, 128, adapter.path)
+                            else bridge.generate(path, input, 128)
                     check(!interrupted && n > 0 && first != 0L)
-                    val row = JSONObject().put("model", model.name).put("case", index)
+                    val row = JSONObject().put("model", model).put("case", index)
                         .put("prompt", q).put("answer", out.toString("UTF-8"))
                         .put("tokens", n).put("ttftMs", first-start).put("decodeMs", last-first)
                         .put("firstPssKiB", pss).put("thermal", thermal()).put("tempTenthsC", temp())

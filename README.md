@@ -6,7 +6,9 @@
 
 Plan trips across India with an offline Android travel assistant. Yatri keeps your conversations, saved trips and travel journal on your device.
 
-**Development snapshot · CP6** — Open My Trips → Plan a trip offline to create a day-by-day itinerary, edit costs and save it on the device. Expand a destination guide to see local notes, the review date and an official tourism source. Model weights are downloaded separately. Activity costs and allowances require review before travel.
+**Development snapshot · CP8** — Pretrained Lite remains the default. The experimental 2B adapter completed an [18-prompt Android comparison](ai-lab/evaluations/cp8-review.md). Arithmetic and Hindi quality need improvement before rollout. The trained weights and private training exports are excluded from this repository.
+
+Open My Trips → Plan a trip offline to create a day-by-day itinerary, edit costs and save it on the device. Expand a destination guide to see local notes, the review date and an official tourism source. Model weights are downloaded separately. Activity costs and allowances require review before travel.
 
 **Offline-first YatraLM** · [Installation and testing](docs/SETUP.md#yatralm-lite) · [Model selection and training gates](docs/YATRALM.md). Install a verified Lite model from onboarding or Assistant → History. The pretrained prototype runs locally. No server or API key is required. Adaption cloud chat remains an optional debug tool.
 

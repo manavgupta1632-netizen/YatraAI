@@ -8,17 +8,17 @@ import cp7c
 from repair import d, v2, save
 
 PRIVATE = d.LAB/"private"
-BOOK = PRIVATE/"batch2-decisions.csv"
+BOOK = PRIVATE/"batch2-v3-decisions.csv"
 
 
-def build():
-    blocks = Path(__file__).with_name("batch2.txt").read_text(encoding="utf8").strip().split("\n\n")
+def build(number=2):
+    blocks = Path(__file__).with_name(f"batch{number}.txt").read_text(encoding="utf8").strip().split("\n\n")
     for block in blocks:
         header,*turns = block.splitlines()
         lang,city,topic = header.split("|")
         d.require(len(turns)==6 and all(x.strip() for x in turns),topic)
         row = v2.candidate(city,lang,topic,turns)
-        row.update(origin="synthetic-cp7d-b2",group="b2-"+topic)
+        row.update(origin=f"synthetic-cp7d-b{number}",group=f"b{number}-"+topic)
         del row["id"]
         row["id"] = d.digest(d.encode(row).encode())[:20]
         yield row
@@ -28,8 +28,9 @@ def pattern(row):
     return tuple(cp7c.signature(m["content"]) for m in row["messages"])
 
 
-def audit(rows):
+def audit(rows, *, extra=(), per_language=6):
     base = v2.read(a.DEST/"train.jsonl")
+    base.extend(extra)
     held = v2.read(d.LAB/"evaluations/cp4c-arm64.jsonl")
     for split,h in v2.LOCK.items():
         file = d.OUT/(split+".jsonl")
@@ -40,8 +41,8 @@ def audit(rows):
     seen = {cp7c.signature(r["prompt"]) for r in held}
     seen.update(cp7c.signature(m["content"]) for r in base for m in r["messages"][::2])
     families = {r["family"] for r in base+held if "family" in r}
-    d.require(Counter(r["language"] for r in rows)==Counter({lang:6 for lang in d.LANG}),"language")
-    d.require(len({(r["language"],r["route"]) for r in rows})==18,"coverage")
+    d.require(Counter(r["language"] for r in rows)==Counter({lang:per_language for lang in d.LANG}),"language")
+    d.require(len({(r["language"],r["route"]) for r in rows})==len(rows),"coverage")
     for r in rows:
         d.require(r["route"] in d.SPLITS["train"] and r["family"] not in families,"split or family")
         families.add(r["family"])
@@ -70,7 +71,9 @@ def review(rows,path):
     with path.open(encoding="utf-8-sig",newline="") as f:
         for i,(r,s) in enumerate(zip(rows,csv.DictReader(f),strict=True),1):
             d.require((str(i),r["id"],r["family"])==(s["number"],s["id"],s["topic"]),"review mismatch")
-            d.require(s["decision"] in ("approve","pending","reject"),"decision")
+            d.require(s["decision"] in ("approve","pending","reject","content_checked"),"decision")
+            if s["decision"]=="content_checked":
+                d.require(s["reviewer"].strip() and s["rights"]!="cleared","content review")
             if s["decision"]=="approve":
                 d.require(s["rights"]=="cleared" and s["reviewer"].strip(),"reviewer/rights")
             counts[s["decision"]]+=1
@@ -80,7 +83,7 @@ def review(rows,path):
 def main():
     rows=list(build())
     audit(rows)
-    save(PRIVATE/"batch2-candidates.jsonl",rows)
+    save(PRIVATE/"batch2-v3-candidates.jsonl",rows)
     print(review(rows,BOOK))
     lines=["# YatraLM · Review batch 2","",
            "18 fictional conversations. Check whether Yatri remembers corrections, respects the traveller’s constraints and avoids guessing. Reply by number with edits or approval and reuse permission. The first language labels the opening message.",""]
@@ -89,7 +92,7 @@ def main():
         for m in r["messages"]:
             name = "Traveller" if m["role"]=="user" else "Yatri"
             lines.extend([f"**{name}**  {m['content']}",""])
-    (PRIVATE/"batch2-review.md").write_text("\n".join(lines),encoding="utf8")
+    (PRIVATE/"batch2-v3-review.md").write_text("\n".join(lines),encoding="utf8")
 
 
 if __name__=="__main__":

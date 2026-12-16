@@ -1,5 +1,163 @@
 # Project progress
 
+## CP8 · A001 adapter comparison completed, rollout on hold
+
+The trained adapter loaded through the experimental Android JNI path. All 18 pairs completed in 781.7 seconds with mobile service available. The 28 JVM tests and four follow-up GuideTest checks passed. The normal local engine now distinguishes the speaker from additional friends in supported equal-fare requests. Both Lite models remain installed. The temporary test weights were removed. See [the paired review](../ai-lab/evaluations/cp8-review.md) before considering another model change.
+
+## CP8 · Trained adapter converted, quality check open
+
+The Zstandard-compressed export contained PEFT LoRA weights for togethercomputer/Qwen3.5-2B. Rank, alpha and all seven module names matched the winning recipe. Desktop llama.cpp converted 192 tensors to a 21.8 MB F16 GGUF adapter and loaded it alongside the existing Q4_K_M base. Exact upstream base revision equivalence and redistribution permissions remain unverified.
+
+On the CP7D Mysuru split prompt the raw adapter answered ₹320 instead of ₹240. The base answered ₹240. Adding an explicit four-person count restored ₹240 with the adapter. Keep the existing budget logic and Lite default. Complete the held-out comparison and device tests before release.
+
+## CP8 · Training succeeded on December 16, 2026
+
+AutoScientist completed 3 of 3 iterations in 60 minutes 28 seconds on Qwen/Qwen3.5-2B with chat-v2 original prompt and completion columns. Best provider win rate was 72.77% against a 70% target. Independent offline accuracy remains unmeasured. The winning recipe used five epochs, learning rate 0.00008, rank 16, alpha 32, dropout 0.05 and warmup 0.06. The private run receipt is in ai-lab/private/cp8-run.json. Download availability was confirmed. Keep the production default unchanged pending local evaluation.
+
+## CP8 · Verified v2 quote, awaiting launch
+
+December 16, 2026. The YatraLM-CP8-chat-v2 order summary showed 150 credits before the active voucher and 0 credits total with both expansions at zero. Recheck the total at launch. No training was launched during this check. The raw upload's Measure tab displayed zero-word metrics, but the wizard showed populated original prompts with multiple turns and corresponding original completions.
+
+The quote used Qwen/Qwen3.5-2B instruction tuning, Tiny AutoScientist, LoRA rank 16, alpha 32, one epoch, learning rate 0.00005, warmup 0.03 and the seven projections below. After launch record the run ID privately, verify the exported adapter, test GGUF conversion and compare against the pretrained baseline on Android.
+
+## CP8 · Comparison quote only
+
+On December 16 the browser account offered only the older 1,104-row travel dataset. Qwen3.5 2B LoRA with one epoch, rank 16, alpha 32 and zero augmentation showed 150 credits before an active voucher and zero total. Launch was disabled. No order was submitted. Verify the specific v2 upload and voucher in the same workspace before relying on this price.
+
+The web recipe rejected the connector's literal all-linear setting. It accepted k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj. These match the desktop probe targets. Recheck the selected modules and export before Android integration.
+
+## CP8 · Verified upload, quote pending
+
+YatraLM-CP8-chat-v2 passed an exact comparison of all 1,104 downloaded original conversations including 739 multi-turn histories. Exclude the malformed first raw import. The 71 local tests passed. AutoScientist recommended Qwen/Qwen3.5-2B LoRA, one epoch, rank 16, alpha 32, all-linear, learning rate 0.00005 with both augmentation counts zero. The connected account returned no price and the current Chrome dashboard could not find v2. Training has not started.
+
+Desktop llama.cpp 315907c converted a synthetic PEFT adapter for seven attention and MLP projections in block 3 into F16 GGUF and generated text with the Q4_K_M base. CPU fallback warnings were nonfatal. Hybrid linear attention, actual exported weights, Android packaging and device quality remain unverified. Check the quote in the upload account before training. See ai-lab/README.md for reproduction.
+
+## CP8 · Local training candidate verified
+
+The active private folder is cp8-candidate-ad24b5a8085d. Run ai-lab/scripts/refine_cp8.py with the private source and export to reproduce it. All 71 Python tests passed. The 111 locally revised single-turn conversations include 45 budget calculations and 66 guide replies covering meals, fares, access and rain. All 66 owner approvals and 739 multi-turn conversations are unchanged. The candidate has 414 masked patterns. No provider rewrites were automatically promoted.
+
+The dashboard preview was for the earlier upload. It defaulted to enhanced completions and 18,896 extra examples. The preview was interrupted before a quote and reopening it returned to the dashboard. The connector found no matching upload in its account. Neither live picker offered Qwen3.5 0.8B. The revised candidate remains local. Verify exact training data, quote and adapter conversion before committing credits.
+
+## CP8 · Adaptive Data completed and downloaded
+
+The dashboard confirmed 1,104 rows and a provider score increase from 6.0 to 7.6 out of 10. All original conversations matched the upload, including 739 multi-turn histories. The earlier 128-row display was not the final count. The private receipt links the verified local export and review report. No additional job was launched.
+
+Keep the original candidate set. The adapted output changed 1,083 replies including all 66 owner-approved answers. Median length rose from 23 to 214 words, and 988 exceeded 60 words. The review flagged 274 replies with a new ₹ amount relative to the decoded source conversation, including 221 with full provider checklist scores. Seven mentioned search results. These flags require interpretation because calculations and list numbering can add legitimate numbers. A spot check found an offline answer referring to current search results and a budget answer introducing hypothetical fees.
+
+All 69 Python tests passed. The comparison tool intentionally exits with status 1 when it finds changes. No enhanced answers promoted. Next, use the review to improve concise source responses selectively and verify model, rights, cost and checkpoint export before AutoScientist.
+
+## CP8 · Adaptive Data launch verified
+
+The owner launched the 1,104-row run. The dashboard showed Running and the account balance decreased from 1,250 to 1,238 credits. The version selector indicated 1,104 rows, while a detail panel showed 128 during processing. Verify the exported source count before drawing conclusions about retention. No AutoScientist run was listed. Resume the adapted ID in the ignored private receipt without submitting another adaptation.
+
+Added a private per-row review tool and tested it against both earlier six-row pilots. All 68 Python tests passed. The long pilot introduced numbers in all six answers. The concise pilot rewrote all six without triggering these simple checks. Preserve originals until the current export has been inspected.
+
+## CP8 · Adaptive Data import and quote
+
+Chrome access succeeded while connector actions remained unavailable in this chat. The dashboard confirmed 1,104 rows mapped as multi-turn messages. Only the curated training payload was submitted. Validation, challenge and evaluation data remained local. The provider scored this dataset 6/10 at the 14.1st percentile for travel. Its language detector reported 4% Uzbek despite only English, Hindi and Hinglish source labels. Check language retention before accepting rewrites. This score does not measure model accuracy.
+
+The dashboard quoted 12 credits for all rows. No model selection or training is included. The private receipt identifies this import. The updated export checker passed 64 Python tests across the dataset suite. Both previous pilots retained all six originals and replaced every enhanced reply. Keep source and enhanced checks separate.
+
+## CP7D · Expanded phone tests passed and CP8 preparation continued · 16 December 2026
+
+The updated debug app and test APK were installed in place on the A001. Mobile service stayed on at the owner's request. Four tests passed initially. The lock screen blocked two Compose tests, which both passed after unlock. The expanded local chat test verified ₹1,200 divided four ways, a Hindi ₹100 budget overrun and a Hinglish response declining to confirm current access. Both Lite files remained present. This run used local inference and does not establish airplane-mode operation of the three new cases.
+
+CP8 export preflight passed. The full local round trip retained 1,104 conversations including 739 multi-turn rows. A simulated loss of prior messages flagged 739 changes and produced 158 duplicate rows. All 63 Python tests passed. The Adaption connector was unavailable for this run. No provider processing, upload or spending occurred. Recheck model availability and compare the actual processed export before training. General accuracy and eligibility remain open.
+
+## CP7D · Group arithmetic and CP8 preparation · 16 December 2026
+
+Added offline whole-rupee splits, explicit per-person quote comparisons and a warning for recognized current-status questions. See TravelToolsTest for the supported first-turn forms. The app distinguishes splitting among three friends from splitting among the speaker and three friends. Uneven splits reconcile to the full bill. Unrecognized phrases, extra arithmetic constraints and follow-ups still use the model and can be wrong.
+
+27 JVM tests and 59 Python tests passed. Debug and Android test APKs built. GuideChatTest now includes three additional checks pending A001 verification. The previous phone test covered the earlier build.
+
+CP8 local preflight matched all 1,104 rows to the review log. The connected Adaption catalogue offered Qwen3.5-2B and 4B but omitted 0.8B. A Yatra dataset search in that organization returned no results. No new upload, charge or training. Keep Lite selected. See ai-lab/README.md for the remaining checks.
+
+## CP7D · A001 offline chat verified · 16 December 2026
+
+All six targeted Android checks passed across two runs. The first run passed four checks while the locked screen prevented two Compose tests from finding the UI. Both passed after unlock. Airplane mode was on, Wi-Fi off and Android reported no default network before and after testing.
+
+The new GuideChatTest used the real assistant screen, Room guide and installed local engine with temporary chat history. It checked the Puri spending limit, Hindi and Hinglish waterfall answers, expandable guide sources and a streamed follow-up. GuideTest and PlannerUiTest covered retrieval, model inference, opening the existing journal, ranking and an isolated edit/save. The debug app was updated in place. Both Lite files remained present. No credits used.
+
+CP7D phone verification is complete. General arithmetic and unsupported claims remain open before paid training. Keep the exposed challenge as a regression set.
+
+## CP7D · Lite baseline and direct guide answers · 16 December 2026
+
+The unchanged desktop Lite model met one of 18 supplemental rubrics in full. One additional reply was partially correct. This small stress test exposed unsupported accessibility and live information, invented names and unreliable arithmetic. See [the scoring notes](YATRALM.md) before interpreting the results.
+
+Android now uses structured guide data for a narrow set of first-turn waterfall and vegetarian itinerary requests in English, Hindi and Hinglish. It computes whole-rupee daily spending limits and preserves guide cards. Other conversations still use the selected local model. No model weights, credentials, saved trips or training rows changed. No credits used.
+
+The debug APK built offline. All 22 Android JVM tests and 56 Python tests passed. The holdout audit passed and all 18 exported prompts matched the recorded hashes. ADB reported no connected phone.
+
+Next, verify both paths on the A001 and develop general budget and uncertainty handling using separate development cases. The 18 scenarios have been inspected and should remain a regression set. Reserve fresh blind examples for later evaluation. CP7D remains open.
+
+## CP7D · Supplemental evaluation and offline prompt comparison · 16 December 2026
+
+Added 18 assistant-authored challenge prompts, six per language, separate from the frozen 72 validation and 180 evaluation rows. All 18 masked patterns are distinct and passed the overlap audit. Five new numerical rubrics checked. Curation reproduced the same 1,104 conversations (66 owner-approved and 1,038 assistant-screened). All 56 Python tests passed.
+
+Completed 16 local desktop generations on development cases only. Extra instructions still produced unsupported details. Keep Lite and the existing app prompt. No upload, training or credit use. The new cases remain unscored. Independent semantic review remains open.
+
+
+## CP7D · A001 2B comparison completed
+
+All 12 local generations succeeded. See docs/YATRALM.md for measurements. Keep 0.8B Q4. The live provider list still omits 0.8B. Both test copies of 2B were removed from the phone. No credits used. The 1,104-row local pool remains unchanged.
+
+The frozen holdout audit found no masked prompt overlap with the curated pool or CP4C fixtures. It checked 36 numerical rubrics and all translation groups. The 180 evaluation prompts represent only 15 task families and 45 masked patterns. Independent semantic review is outstanding.
+
+
+## CP7D · Delegated review and local export
+
+The owner delegated further review to Codex. The assistant reviewed the templates and screened individual rows programmatically. No more manual batch approvals are needed. The 66 owner-approved conversations remain unchanged. From 1,180 candidates plus 108 new grounded exercises, 184 repeated variants were set aside. The local selection contains 1,104 rows (369 English, 367 Hindi, 368 Hinglish), including 585 revised rows and 398 conversation patterns after masking names and numbers. All 53 local tests passed.
+
+The private curation-a5d44d2c1a96 folder contains the draft export and audit. Nothing new was uploaded or charged. Validation and evaluation remain separate. Their 72 and 180 prompts reduce to 18 and 45 masked patterns respectively. They still need independent evaluation review. The connected Adaption runtime did not list Qwen/Qwen3.5-0.8B despite the planning table. No substitute model was selected. CP8 remains blocked pending runtime support, export compatibility and eligibility checks.
+
+> Continue CP7D from ai-lab/scripts/curate.py. Do not ask the owner to review individual training examples. Preserve the pilot, original ledgers and frozen holdouts. Recheck the live provider model list and investigate mobile-compatible alternatives locally if necessary. Never let the provider auto-select a model. Report actual spend separately from estimates.
+
+## CP7D · Batches 5 and 6 approved, batch 7 ready
+
+The owner approved all 24 examples from batches 5 and 6. The verified private export contains 66 unique conversations, 22 per language. Batch 7 replaces 30 unapproved single-turn templates in the proposed pool. Its 30 decisions remain pending. The working pool contains 1,180 rows with 355 masked patterns. No uploads or spending this round.
+
+> Continue CP7D from the numbered Batch 7 feedback. Keep unreviewed rows pending, preserve the 66 approved conversations and protect the held-out splits. Verify the resulting export before considering any provider work.
+
+## CP7D · Meal draft review
+
+42 approved conversations unchanged. B5 and B6 each have 12 pending decisions. The working pool now contains 1,180 candidates across 325 masked patterns after replacing 12 meal examples and setting aside 59 repetitive variants. Retain all source snapshots. No uploads or credit use.
+
+> Continue CP7D using numbered feedback from the separate Batch 5 and Batch 6 review pages. Preserve the approved pilot, apply decisions only to reviewed IDs, rebuild and verify the export and run tests. Keep held-out data separate.
+
+## CP7D · Batch 4 complete, batch 5 ready
+
+The owner approved revised B4.1 including reuse rights. The private export holds 42 approved conversations, 14 per opening language. Batch 5 adds 12 pending conversations for 1,239 candidates and 337 masked conversation patterns. No new Adaption spend or uploads. Training has not started.
+
+> Continue CP7D with Batch 5 feedback. Record only explicit approvals and preserve edited versions. Rebuild the review page and verify the export excludes pending rows. Keep the pilot originals, held-out splits and Yatri's conversational style.
+
+## CP7D · Batch 4 feedback
+
+B4.2–B4.12 approved. Revised B4.1 counts four travellers without asking for a redundant headcount. It remains pending. The local export contains 41 approved conversations (14 English, 14 Hindi, 13 Hinglish). No upload or credit use in this revision.
+
+## CP7D · Batches 2 and 3 approved, batch 4 ready
+
+The owner cleared revised B2.17 and B3.3 for optimization, training and reuse. The local export now has 30 approved conversations, ten per opening language. The working pool has 1,227 candidates including 12 pending batch 4 dialogues. Counting replacements once gives 325 patterns after masking place names and numbers. No new provider jobs. Approval alone does not establish training eligibility.
+
+> Continue CP7D using private/review-now.html feedback on B4.1–B4.12. Keep the 30 approvals unchanged. Preserve the holdouts and version edits separately. Recheck language balance, duplicates and arithmetic, then report remaining manual steps.
+
+## CP7D · Owner review recorded
+
+17 batch 2 conversations and 5 batch 3 replacements were approved for optimization, training and reuse. Together with the pilot this gives 28 approved originals. Only B2.17 (ask for the destination without suggesting one) and B3.3 (let the traveller choose a dish) await review in this round. No upload or training occurred. Provider eligibility is still unverified.
+
+> Continue CP7D after the two edits are reviewed. Keep destination questions neutral and tailor meal examples to traveller preferences. Use the current ledgers in ai-lab/README.md. Rebuild the approved subset, keep replacements separate from parents and preserve the held-out splits.
+
+## CP7D · Combined review
+
+Open ai-lab/private/review-now.html for the eight outstanding wording checks. Sixteen additional rows have wording feedback only. Six original pilot conversations remain approved. The proposed pool has 1,215 candidates with 313 distinct patterns after masking numbers and catalogue names. Batch 3 replaces six existing rows. No new Adaption jobs.
+
+> Continue CP7D from the combined review feedback. Apply only explicit approvals with reuse clearance. Keep revised text versioned, protect the held-out splits, and count replacements once. Regenerate the review page, run tests and report outstanding decisions.
+
+## CP7D · Batch 2 revisions and batch 3
+
+Only 11 (Puri beach conditions) and 17 (Agra travel time) changed. The other 16 were confirmed correct. Batch 2 reuse rights remain unrecorded. Six previously approved pilot conversations are unchanged. Batch 3 proposes six replacements for existing candidates. No uploads or spending.
+
+> Continue CP7D using batch2-v2-review.md and batch3-review.md in ai-lab/private. Apply numbered feedback, preserve parent IDs and count only approved rows with cleared rights. Keep held-out data separate.
+
 ## CP7D · Review batch 2 ready
 
 Yatri keeps the original conversational style. Six original examples remain approved. The new batch adds 18 pending conversations with three exchanges each across six training destinations and three languages. No Adaption calls or credit use for this batch. Check ai-lab/private/batch2-review.md and record decisions by number. Do not promote unreviewed rows or Adaption rewrites.

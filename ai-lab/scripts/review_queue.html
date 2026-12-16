@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YatraLM · Review</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f5ec;color:#17392f;font:17px/1.55 system-ui;margin:0}
+main,header div{max-width:740px;margin:auto;padding:16px}header{position:sticky;top:0;background:#124937;color:white}
+header div{display:flex;align-items:center;justify-content:space-between}a{color:inherit}h1{font-size:1.7em;line-height:1.2}
+article,section{border:1px solid #d6dece;background:white;border-radius:18px;margin:22px 0;padding:20px}
+h2{margin:0 0 18px;font-size:1.2em}article div{padding:12px 15px;margin:10px 0;border-radius:12px;background:#edf5ec}
+.Traveller{margin-left:8%;background:#f6f5ef}.Yatri{margin-right:8%}b{display:block;font-size:.82em;color:#34604a;margin-bottom:4px}
+mark{background:#ffecac;color:inherit}details{margin-top:6px;font-size:.9em;color:#495951}summary,button,select{cursor:pointer}
+select,textarea,button{font:inherit;border:1px solid #8ca897;background:white;color:inherit;border-radius:8px;padding:8px}
+textarea{display:block;width:100%;margin:10px 0;min-height:72px}button{background:#124937;color:white;padding:10px 18px}
+#feedback{height:190px}label{display:block;margin-top:16px}input{width:18px;height:18px}#send{scroll-margin:80px}
+nav{display:flex;gap:12px;flex-wrap:wrap}nav a{padding:8px;background:#e1efdf;border-radius:8px}
+article,nav{scroll-margin-top:95px}
+</style>
+<header><div><strong>YatraLM · CP7D</strong><a id="count" href="#send">Feedback</a></div></header>
+<main><h1>How does Yatri sound?</h1>
+<p>Check whether Yatri respects the traveller’s choices, keeps track of costs and asks for missing details. B7.1 means Batch 7, example 1. Leave any unreviewed items pending.</p>
+<p id="prior">Already checked for wording — <span id="checked">{{checked}}</span>.</p>
+<p>This page works offline. Copy your feedback before closing. Nothing is saved or sent automatically.</p>
+<nav id="groups" aria-label="Review groups"></nav>
+{{cards}}
+<section id="send"><h2>Your feedback</h2>
+<label><input type="checkbox" id="rights"> I approve <span id="priorLabel">the previously checked examples listed above and </span>the examples marked “Looks good” for dataset optimization and training, including reuse rights.</label>
+<textarea readonly id="feedback" aria-label="Feedback to copy"></textarea>
+<button id="copy">Copy feedback</button> <span id="result" role="status"></span>
+<p>Paste this into the project chat to record your decisions.</p></section></main>
+<script>
+const $=s=>document.querySelector(s), cards=[...document.querySelectorAll('article')];
+const prior=$('#checked').textContent;
+for(let i=0;i<cards.length;i+=10){
+ const chunk=cards.slice(i,i+10), link=document.createElement('a');
+ chunk[0].id='group-'+i;
+ link.href='#'+chunk[0].id;
+ link.textContent=chunk[0].dataset.label+' – '+chunk.at(-1).dataset.label;
+ $('#groups').append(link);
+ if(i+10<cards.length){
+  const next=document.createElement('a');
+  next.href='#group-'+(i+10);
+  next.textContent='Next group ↓';
+  chunk.at(-1).after(next);
+ }
+}
+$('#prior').hidden=$('#priorLabel').hidden=prior==='None';
+function update(){
+ let done=0, lines=['CP7D review'];
+ for(const card of cards){
+  const choice=card.querySelector('select').value, notes=card.querySelector('textarea').value.trim();
+  if(choice!=='Pending')done++;
+  if(choice!=='Pending'||notes) lines.push(card.dataset.label+' — '+choice+(notes?' · '+notes:''));
+ }
+ if($('#rights').checked) lines.push('I approve '+(prior==='None'?'':'previously checked examples ('+prior+') and ')+'the examples marked Looks good above for dataset optimization and training, including reuse rights.');
+ $('#feedback').value=lines.join('\n');
+ $('#count').textContent=done+' / '+cards.length+' reviewed · Feedback ↓';
+ $('#result').textContent='';
+}
+document.addEventListener('input',update);
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#feedback').value); $('#result').textContent='Copied'}catch{$('#feedback').select();$('#result').textContent='Press Ctrl+C to copy'}};
+update();
+</script></html>
